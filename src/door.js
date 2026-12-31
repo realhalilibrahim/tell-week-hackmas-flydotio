@@ -1,4 +1,4 @@
-// The lock on a private Tellweek. A one-time link lets the owner choose a code. After that only the code opens it.
+// The lock on a private Tell Week Agent. A one-time link lets the owner choose a code. After that only the code opens it.
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 
 const DAY = 86_400_000;

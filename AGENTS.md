@@ -1,10 +1,11 @@
-# Tellweek: instructions for coding agents
+# Tell Week Agent: instructions for coding agents
 
 Read this first, whichever agent you are. `CLAUDE.md` only points here.
 
 - **Contest:** Fly.io Hack-mas 2026. Submissions close 1 January 2027, 23:59 Pacific (2 January, 10:59 Istanbul).
 - **Hard requirements:** a personal agent on a Fly.io Sprite, at least one Sprites connector, all code written 26 December to 1 January.
-- **Connectors planned:** Deepgram for speech, Pinecone for finding moments by meaning, OpenRouter for the model.
+- **Connectors used:** Deepgram for speech, Pinecone for finding moments by meaning, OpenRouter for the model.
+- **Where things are:** `src/` the agent, `public/` the app, `demo/` made-up Mira, `eval/` the tests with real models, `dev/fake.js` a free local copy, `scripts/deploy.js` the way to a Sprite.
 - **What it is:** five listeners hear one spoken week. Read `docs/how-it-works.md` before changing anything.
 
 ## Rules that are never broken

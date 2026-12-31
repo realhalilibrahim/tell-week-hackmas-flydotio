@@ -36,4 +36,14 @@ npm run dev
 
 The second one opens the app with stand-ins for every service, so it costs nothing. Needs Node 22 or newer. No packages to install.
 
-To put your own on a Sprite, add the three connectors to your Fly.io organisation for Sprites whose names start with `tw-`, make a Pinecone index called `tellweek` with the schema in `src/memory.js`, then see `scripts/deploy.js`.
+## Put your own on a Sprite
+
+1. In your Fly.io organisation, add connectors for Deepgram, Pinecone and OpenRouter, open to Sprites whose names start with `tw-`.
+2. Make a Pinecone index called `tellweek` with the schema in [`src/memory.js`](src/memory.js).
+3. Run this on your own computer, with your Sprites token in `SPRITES_TOKEN` and your time zone at the end:
+
+```bash
+node scripts/deploy.js home tw-home Europe/Istanbul
+```
+
+It prints a one-time link. Open it on your phone and choose a code. On Sundays at seven in the evening the agent wakes and asks.

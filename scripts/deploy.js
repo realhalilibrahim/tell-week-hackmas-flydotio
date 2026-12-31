@@ -48,3 +48,7 @@ await api('POST', `/sprites/${name}/policy/network`, { rules: [
   { domain: '*', action: 'deny' }] });
 sprite = await api('GET', `/sprites/${name}`);
 console.log(mode, sprite.url);
+if (mode === 'home') { // the first visit needs a one-time link; once a code is chosen there is none
+  const invite = await run(`cd /home/sprite/app && node --input-type=module -e "import { createDoor } from './src/door.js'; import { createStore } from './src/store.js'; const door = createDoor({ store: createStore('/home/sprite/data') }); if (!door.claimed()) console.log(door.invite());"`);
+  if (invite) console.log(`open this once and choose your code: ${sprite.url}/#invite=${invite.split('\n').at(-1)}`);
+}
