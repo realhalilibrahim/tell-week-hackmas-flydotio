@@ -4,10 +4,11 @@ import { createHash, randomBytes } from 'node:crypto';
 
 const today = (now) => new Date(now).toISOString().slice(0, 10);
 
-export function createLimits({ store, perVisitor, perDay, totalUsd, clock = Date.now }) {
+export function createLimits({ store, perVisitor, perDay, totalUsd, soundPerDay = 6000, clock = Date.now }) {
+  let held = 0; // seconds of recordings that are being heard right now
   const load = () => {
     const saved = store.read('usage', { usd: 0 });
-    if (saved.day !== today(clock())) return { usd: saved.usd ?? 0, day: today(clock()), salt: randomBytes(16).toString('hex'), count: 0, visitors: {} };
+    if (saved.day !== today(clock())) return { usd: saved.usd ?? 0, day: today(clock()), salt: randomBytes(16).toString('hex'), count: 0, seconds: 0, visitors: {} };
     return saved;
   };
   return {
@@ -23,6 +24,21 @@ export function createLimits({ store, perVisitor, perDay, totalUsd, clock = Date
       use.count++;
       store.write('usage', use);
       return null;
+    },
+    /** Room for one recording in today's seconds, or null. `most` is the longest a file of its size could be.
+        Speech is paid by length, so the real length is written down with done(). */
+    sound(most) {
+      if ((load().seconds ?? 0) + held + most > soundPerDay) return null;
+      held += most;
+      let open = true;
+      return { done(seconds) {
+        if (!open) return;
+        open = false;
+        held -= most;
+        const use = load();
+        use.seconds = (use.seconds ?? 0) + seconds;
+        store.write('usage', use);
+      } };
     },
     /** The same shape as a budget, but it remembers what was spent. */
     budget: {

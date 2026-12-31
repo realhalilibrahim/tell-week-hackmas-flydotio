@@ -45,7 +45,7 @@ The Sprite holds no keys. Deepgram, Pinecone and OpenRouter are called through S
 
 ## Two versions, one program
 
-- **demo** is open to everyone. A recording is sent to Deepgram and forgotten. Nothing a visitor says is written to disk. Each visitor has four turns a day, everyone together eighty, and there is a fixed total budget.
+- **demo** is open to everyone. A recording is sent to Deepgram and forgotten. Nothing a visitor says is written to disk. Each visitor has four turns a day, everyone together eighty, and there is a fixed total budget. Recordings over 75 seconds are refused, and all recordings of a day together may last 100 minutes.
 - **home** belongs to one person. It opens with a code that the owner chooses once. Weeks stay on the Sprite until the owner presses "Delete everything", which also removes their meaning from Pinecone.
 
 Both Sprites are closed to the open internet. They reach only the Sprites gateway and, for "home", the push services of phones.

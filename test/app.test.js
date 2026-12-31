@@ -194,3 +194,30 @@ test('every sound in Mira’s story exists, and every question belongs to a real
     }
   }
 });
+test('a long recording is refused before anyone is paid to hear it', () => run({}, async ({ go, calls }) => {
+  const long = Buffer.concat([Buffer.from([0x1f, 0x43, 0xb6, 0x75, 0xff, 0xe7, 0x84, 0, 1, 0x86, 0xa0]), Buffer.alloc(2000)]); // a part that starts at 100 s
+  const res = await go('/api/listen', { method: 'POST', data: long, type: 'audio/webm' });
+  assert.deepEqual([res.status, res.value.error, calls.listen], [413, 'too-long', 0]);
+  assert.equal((await go('/api/listen', { method: 'POST', data: new Uint8Array(5000), type: 'audio/mpeg' })).status, 415);
+}));
+test('the real length counts, so a file that hides it closes the day', () => {
+  return run({ seconds: 95, soundPerDay: 100 }, async ({ talk, store, calls }) => {
+    assert.equal((await talk()).status, 200);
+    assert.equal(store.read('usage').seconds, 95);
+    assert.equal((await talk()).value.error, 'limit-day');
+    assert.equal(calls.listen, 1);
+  });
+});
+test('recordings sent at the same moment cannot pass the limit together', () => run({ mode: 'demo', perVisitor: 50, soundPerDay: 100 }, async ({ limits }) => {
+  const rooms = [1, 2, 3].map(() => limits.sound(40));
+  assert.deepEqual(rooms.map(Boolean), [true, true, false]);
+  rooms[0].done(5); rooms[0].done(5);
+  assert.ok(limits.sound(40));
+}));
+test('a question asked for many times at once is spoken once', () => run({}, async ({ talk, post, go, calls }) => {
+  const round = await post('/api/hear', (await talk()).value);
+  const { voice } = round.value.listeners.find((l) => l.voice);
+  const all = await Promise.all(Array.from({ length: 12 }, () => go(`/api/voice/${voice}`)));
+  assert.ok(all.every((r) => r.status === 200));
+  assert.equal(calls.speak, 1);
+}));

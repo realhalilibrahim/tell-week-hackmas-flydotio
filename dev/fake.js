@@ -14,7 +14,7 @@ import { createStore } from '../src/store.js';
 export const SAID = [['I finished the report on Tuesday.', 0.2, 2], ['My brother asked me to call him and I did not.', 2.2, 5], ['I am tired but it was a good week.', 5.2, 7.4]]
   .map(([text, start, end], n) => ({ id: `w1s${n + 1}`, week: 1, text, start, end }));
 
-export function fakeApp({ mode = 'demo', perVisitor = 3, perDay = 50, dir = mkdtempSync(join(tmpdir(), 'tw-')), clock, answer } = {}) {
+export function fakeApp({ mode = 'demo', perVisitor = 3, perDay = 50, soundPerDay, seconds = 8, dir = mkdtempSync(join(tmpdir(), 'tw-')), clock, answer } = {}) {
   const store = createStore(dir);
   const calls = { listen: 0, ask: 0, speak: 0, remembered: [], forgotten: [], logs: [] };
   const ask = answer ?? (async (system, user, schema) => {
@@ -30,11 +30,11 @@ export function fakeApp({ mode = 'demo', perVisitor = 3, perDay = 50, dir = mkdt
       ...(past ? [{ who: 'skeptic', sentence: ids[1], earlier: [past], question: 'What was different about finishing it this time?' }] : []),
     ] };
   });
-  const limits = Object.assign(createLimits({ store, perVisitor, perDay, totalUsd: 1, clock }), { totalUsd: 1 });
+  const limits = Object.assign(createLimits({ store, perVisitor, perDay, soundPerDay, totalUsd: 1, clock }), { totalUsd: 1 });
   const door = createDoor({ store, clock });
   const app = createApp({ mode, publicDir: fileURLToPath(new URL('../public', import.meta.url)), store, door, limits, ask, clock,
     pushKey: createKeys().publicKey, log: (...a) => calls.logs.push(a.join(' ')),
-    speech: { listen: async () => { calls.listen++; return SAID.map((s) => ({ ...s })); },
+    speech: { listen: async (audio, type, week, names, heard) => { calls.listen++; heard(seconds); return SAID.map((s) => ({ ...s })); },
       speak: async () => { calls.speak++; return readFileSync(new URL('../public/demo/week-1-friend.mp3', import.meta.url)); } },
     memory: { remember: async (s) => calls.remembered.push(...s), forget: async (ids) => calls.forgotten.push(...ids) },
     recall: async (now) => store.weeks().filter((w) => w.week < now[0].week).flatMap((w) => w.sentences) });

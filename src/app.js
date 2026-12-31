@@ -5,6 +5,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { createReadStream, statSync } from 'node:fs';
 import { extname, join, normalize, sep } from 'node:path';
 import { AUDIO_TYPES, namesIn } from './speech.js';
+import { secondsIn } from './length.js';
 import { hearWeek } from './round.js';
 import { fromText } from './sentences.js';
 import { isSubscription } from './push.js';
@@ -14,7 +15,9 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 const HEADERS = {
   'content-security-policy': "default-src 'self'; img-src 'self' data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
   'permissions-policy': 'microphone=(self), camera=(), geolocation=()', 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff' };
-const MAX_AUDIO = 4_000_000;
+const MAX_AUDIO = 1_500_000; // the app records one minute, about half a megabyte
+const MAX_SECONDS = 75;
+const THINNEST = 750; // bytes a second: speech is not packed smaller than this
 const MAX_TEXT = 2500;
 
 class Refuse extends Error { constructor(status, code) { super(code); this.status = status; this.code = code; } }
@@ -93,9 +96,17 @@ export function createApp({ mode, publicDir, speech, ask, limits, store, door, m
       if (!AUDIO_TYPES.includes(type)) throw new Refuse(415, 'bad-audio');
       const audio = await body(req, MAX_AUDIO);
       if (audio.length < 1000) throw new Refuse(422, 'nothing-heard');
-      const full = home ? null : limits.take(address(req));
-      if (full) throw new Refuse(429, `limit-${full}`);
-      const sentences = await speech.listen(audio, type, 1, home ? namesIn(store.weeks().flatMap((w) => w.sentences)) : []);
+      const said = secondsIn(audio, type);
+      if (said > MAX_SECONDS) throw new Refuse(413, 'too-long');
+      const room = limits.sound(audio.length / THINNEST);
+      if (!room) throw new Refuse(429, 'limit-day');
+      let seconds = said ?? 60;
+      let sentences;
+      try {
+        const full = home ? null : limits.take(address(req));
+        if (full) { seconds = 0; throw new Refuse(429, `limit-${full}`); }
+        sentences = await speech.listen(audio, type, 1, home ? namesIn(store.weeks().flatMap((w) => w.sentences)) : [], (real) => { seconds = real; });
+      } finally { room.done(seconds); }
       if (!sentences.length) throw new Refuse(422, 'nothing-heard');
       const id = randomUUID();
       waiting.set(id, home ? { audio, type } : {}); // the demo keeps no recording, only the right to one round
@@ -170,9 +181,10 @@ export function createApp({ mode, publicDir, speech, ask, limits, store, door, m
     if (voice) {
       const line = spoken.get(voice) ?? (home && store.weeks().flatMap((w) => w.listeners).map((l) => l.voice === voice && { who: l.who, text: l.question }).find(Boolean));
       if (!line) throw new Refuse(404, 'not-found');
-      line.audio ??= await speech.speak(line.text, line.who);
       spoken.set(voice, line);
-      res.writeHead(200, { ...head, 'content-type': 'audio/mpeg', 'cache-control': 'private, max-age=86400' }).end(line.audio);
+      line.audio ??= speech.speak(line.text, line.who).catch((error) => { line.audio = null; throw error; }); // asked for twice, paid for once
+      const audio = await line.audio;
+      res.writeHead(200, { ...head, 'content-type': 'audio/mpeg', 'cache-control': 'private, max-age=86400' }).end(audio);
       return true;
     }
     const week = home && /^\/api\/audio\/(\d{1,4})$/.exec(url)?.[1];
