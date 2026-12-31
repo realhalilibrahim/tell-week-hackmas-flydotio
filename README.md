@@ -22,6 +22,8 @@ A personal agent that lives on a [Fly.io Sprite](https://fly.io/sprites), for st
 
 ![One week heard five ways: three listeners each show a sentence Mira said, two stay quiet](docs/five.jpg)
 
+**[Watch the 76-second video](https://x.com/realhalil_/status/2138630214167015546)**
+
 Built for [Fly.io Hack-mas 2026](https://fly.io/hackmas/).
 
 ## What each part does
