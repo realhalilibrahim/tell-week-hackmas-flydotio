@@ -141,7 +141,7 @@ test('home: weeks are kept, linked, asked again and can all be deleted', () => o
   store.write('phones', [{ endpoint: 'a' }, { endpoint: 'old' }]);
   const result = await wake({ store, sendTo: async (phone, message) => { sent.push(message); return phone.endpoint === 'old' ? 'gone' : 'sent'; } });
   assert.deepEqual(result, { asked: 'Is your brother still waiting for that call?', sent: 1 });
-  assert.equal(sent[0].title, 'The Friend has one question for you');
+  assert.equal(sent[0].title, 'Socializer has one question for you');
   assert.deepEqual(store.read('phones'), [{ endpoint: 'a' }]);
   assert.equal((await go('/api/state')).value.due.question, 'Is your brother still waiting for that call?');
   assert.equal((await wake({ store, sendTo: async () => 'sent' })).asked, 'How was your week?', 'the same question is not asked twice');

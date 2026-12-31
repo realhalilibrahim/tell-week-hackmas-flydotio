@@ -6,11 +6,11 @@ Talk about your week for one minute. Five listeners hear the same words, and eac
 
 | | Hears |
 |---|---|
-| **The Strategist** | where your time went |
-| **The Pulse** | how much energy you had |
-| **The Friend** | who is waiting for you |
-| **The Skeptic** | what you said before |
-| **The Witness** | the good you skipped |
+| **Strategist** | where your time went |
+| **Recharger** | how much energy you had |
+| **Socializer** | who is waiting for you |
+| **Historian** | what you said before |
+| **Optimist** | the good you skipped |
 
 Each one plays back a single sentence you said, in your own voice, and asks one question. If a listener has nothing real to ask, it stays quiet.
 

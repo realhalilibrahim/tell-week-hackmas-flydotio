@@ -1,13 +1,14 @@
 // Run once a week by a Sprites automation. The Sprite may be asleep: the automation wakes it, this asks, and it sleeps again.
 //   node wake.js          asks the question that was kept
 //   node wake.js --test   sends a hello to the phones instead
+import { nameOf } from './src/listeners.js';
 import { send } from './src/push.js';
 import { createStore } from './src/store.js';
 
 /** Decides what to say. Kept apart from sending so it can be tested. */
 export function nextQuestion(weeks) {
   const week = weeks.filter((w) => w.kept && !w.kept.asked).at(-1);
-  if (week) return { week: week.week, who: week.kept.who, name: week.kept.name, question: week.kept.question };
+  if (week) return { week: week.week, who: week.kept.who, name: nameOf(week.kept.who), question: week.kept.question };
   return weeks.length ? { week: null, question: 'How was your week?' } : null;
 }
 

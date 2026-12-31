@@ -5,7 +5,8 @@ const $ = (id) => document.getElementById(id);
 const say = $('say');
 const foot = $('foot');
 const WHO = ['strategist', 'pulse', 'friend', 'skeptic', 'witness'];
-const SHORT = ['Strategist', 'Pulse', 'Friend', 'Skeptic', 'Witness'];
+const SHORT = ['Strategist', 'Recharger', 'Socializer', 'Historian', 'Optimist'];
+const nameOf = (l) => SHORT[WHO.indexOf(l.who)];
 const HEARS = ['where your time went', 'how much energy you had', 'who is waiting for you', 'what you said before', 'the good you skipped'];
 const LIMIT = 60;
 let state = { mode: 'demo' };
@@ -98,12 +99,12 @@ function startHome() {
   const last = weeks.at(-1);
   const silent = last && !last.heavy && !last.listeners.some((l) => l.question);
   screen(asking ? [
-    h('p', { class: 'who' }, `${due.name} is back`),
+    h('p', { class: 'who' }, `${nameOf(due)} is back`),
     h('p', { class: 'ask' }, neat(due.question)),
     h('p', { class: 'sub' }, 'Start there, or anywhere you like.'),
   ] : [
     h('h1', {}, 'How was your week?'),
-    h('p', { class: 'sub' }, silent ? `All five stayed quiet in week ${last.week}. Tell it again with a little more, or go on.` : weeks.length ? (kept ? `${kept.name} will ask you again on Sunday.` : `${weeks.length} ${weeks.length === 1 ? 'week' : 'weeks'} told so far.`)
+    h('p', { class: 'sub' }, silent ? `All five stayed quiet in week ${last.week}. Tell it again with a little more, or go on.` : weeks.length ? (kept ? `${nameOf(kept)} will ask you again on Sunday.` : `${weeks.length} ${weeks.length === 1 ? 'week' : 'weeks'} told so far.`)
       : 'Talk for up to one minute. Five listeners are tuned in.'),
   ], [silent ? main(`Tell week ${last.week} again`, () => { again = true; talk(); }) : null, silent ? alt('Start a new week', () => { again = false; talk(); }) : main('Start talking', talk),
     h('button', { class: 'plain', onclick: () => { again = Boolean(silent); write(); } }, 'Type it instead')], { where: silent ? '' : weeks.length ? `Week ${weeks.length + 1}` : '' });
@@ -298,10 +299,10 @@ function listen(show) {
     dial(first >= 0);
     const rows = lines.map((l, n) => h('li', { style: fresh ? `animation-delay:${0.25 + n * 0.45}s` : 'animation:none' },
       h('button', { class: l.question ? '' : 'hush', onclick: () => open(n) },
-        h('span', { class: 'ear' }, h('b', {}, l.name), ` hears ${HEARS[n]}`),
+        h('span', { class: 'ear' }, h('b', {}, nameOf(l)), ` hears ${HEARS[n]}`),
         h('span', { class: 'caught' }, l.question ? h('mark', {}, l.quote.text) : 'Nothing to ask this week'))));
     const mine = screen([h('h1', { class: 'low' }, 'One week, heard five ways.'), h('ul', { class: 'five' }, rows)],
-      [first >= 0 ? main(`Hear ${lines[first].name.replace('The ', 'the ')}`, () => open(first)) : null, alt(show.last ?? 'Finish', show.done)], { where: show.label, at: show.at });
+      [first >= 0 ? main(`Hear ${SHORT[first]}`, () => open(first)) : null, alt(show.last ?? 'Finish', show.done)], { where: show.label, at: show.at });
     restNeedle(fresh ? ANGLES[0] : 0);
     if (fresh) for (let n = 0; n < 6; n++) setTimeout(() => { if (turn === mine) needle(ANGLES[n] ?? 0); }, 250 + n * 450);
   }
@@ -311,23 +312,23 @@ function listen(show) {
     dial(Boolean(line.question));
     restNeedle(ANGLES[n]);
     const tuner = h('div', { class: 'tuner', role: 'group', 'aria-label': 'Listeners' },
-      lines.map((l, k) => h('button', { 'aria-pressed': String(k === n), class: l.question ? '' : 'hush', onclick: () => open(k), 'aria-label': `${l.name}${l.question ? '' : ', quiet'}` }, SHORT[k])));
+      lines.map((l, k) => h('button', { 'aria-pressed': String(k === n), class: l.question ? '' : 'hush', onclick: () => open(k), 'aria-label': `${nameOf(l)}${l.question ? '' : ', quiet'}` }, SHORT[k])));
     const next = () => (n < 4 ? open(n + 1) : all());
     const back = h('button', { class: 'plain', onclick: () => all() }, 'See all five');
     if (!line.question) {
-      screen([h('p', { class: 'who' }, `${line.name} hears ${HEARS[n]}`), h('h1', {}, 'Nothing to ask this week.'), h('p', { class: 'sub' }, 'A listener with no real question stays quiet.')],
+      screen([h('p', { class: 'who' }, `${nameOf(line)} hears ${HEARS[n]}`), h('h1', {}, 'Nothing to ask this week.'), h('p', { class: 'sub' }, 'A listener with no real question stays quiet.')],
         [tuner, main(n < 4 ? 'Next listener' : 'See all five', next), n < 4 ? back : null], { where: show.label, at: show.at });
       return;
     }
     const mineBtn = h('button', { class: 'play', onclick: () => toggle(mineBtn, () => playClip(line.quote)) }, 'Hear yourself');
     if (show.other) mineBtn.textContent = `Hear ${show.other}`;
-    const askBtn = h('button', { class: 'play', onclick: () => toggle(askBtn, () => playVoice(line)) }, `Hear ${line.name.replace('The ', 'the ')}`);
+    const askBtn = h('button', { class: 'play', onclick: () => toggle(askBtn, () => playVoice(line)) }, `Hear ${SHORT[n]}`);
     const past = (line.earlier ?? [])[0];
     const pastBtn = past && h('button', { class: 'play', onclick: () => toggle(pastBtn, async () => { const c = await show.earlier(past); return c && play(c.buffer, c); }) }, `Week ${past.week}: “${past.text}”`);
     if (pastBtn) pastBtn.classList.add('earlier');
     if (past?.start === null) pastBtn.disabled = true;
     const mine = screen([
-      h('p', { class: 'who' }, `${line.name} heard this`),
+      h('p', { class: 'who' }, `${nameOf(line)} heard this`),
       h('p', { class: `quote${line.quote.text.length > 95 ? ' long' : ''}` }, h('mark', {}, line.quote.text)),
       line.quote.start === null ? null : mineBtn, pastBtn, h('p', { class: 'ask' }, neat(line.question)), askBtn,
     ], [tuner, h('div', { class: 'row' }, main('Keep this', () => show.keep(line, n)), alt('Not for me', next)), back], { where: show.label, at: show.at });
@@ -380,7 +381,7 @@ async function mira(n) {
   const before = story.weeks[n - 1]?.kept;
   dial(true); restNeedle(0); light(n);
   const mine = screen([h('p', { class: 'who' }, n ? `Mira, week ${week.week} of ${story.weeks.length}` : 'Mira is made up, and so is her voice'),
-    before ? h('p', { class: 'ask' }, `${before.name} asks again: ${neat(before.question)}`) : h('h1', {}, 'Twelve Sundays, one minute each.'),
+    before ? h('p', { class: 'ask' }, `${nameOf(before)} asks again: ${neat(before.question)}`) : h('h1', {}, 'Twelve Sundays, one minute each.'),
     h('p', { class: 'sub' }, before ? 'She kept this question last week.' : 'Listen to her week, then hear what five people noticed.')],
   [main(n ? 'Hear her week' : 'Hear week 1', () => tell(n)), n ? alt('Leave Mira', start) : alt('Back', start)], { where: n ? 'Made-up person' : '', at: [n, story.weeks.length] });
   if (turn === mine) load(`/demo/${week.audio}`).catch(() => {});

@@ -6,11 +6,11 @@ You talk about your week for one minute. Five listeners hear it. Each one either
 
 | Listener | Hears | Stays quiet when |
 |---|---|---|
-| The Strategist | Where your time and attention went | Your week had one clear main thing |
-| The Pulse | Sleep, tiredness, rest, stress | You said nothing about energy |
-| The Friend | People waiting, promised or avoided | Nothing is open between you and someone |
-| The Skeptic | Something you also said in an earlier week | Nothing earlier is truly about the same thing |
-| The Witness | Something good you passed over | Nothing good was played down |
+| Strategist | Where your time and attention went | Your week had one clear main thing |
+| Recharger | Sleep, tiredness, rest, stress | You said nothing about energy |
+| Socializer | People waiting, promised or avoided | Nothing is open between you and someone |
+| Historian | Something you also said in an earlier week | Nothing earlier is truly about the same thing |
+| Optimist | Something good you passed over | Nothing good was played down |
 
 They are characters, not professionals. None of them is a doctor, a therapist or a lawyer, and none gives advice.
 
