@@ -4,7 +4,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { createReadStream, statSync } from 'node:fs';
 import { extname, join, normalize, sep } from 'node:path';
-import { AUDIO_TYPES } from './speech.js';
+import { AUDIO_TYPES, namesIn } from './speech.js';
 import { hearWeek } from './round.js';
 import { isSubscription } from './push.js';
 
@@ -55,7 +55,8 @@ export function createApp({ mode, publicDir, speech, ask, limits, store, door, m
   const spoken = new Map(); //  questions the listeners may say out loud
   const keepFew = (map, max) => { while (map.size > max) map.delete(map.keys().next().value); };
 
-  const address = (req) => String(req.headers['x-forwarded-for'] ?? req.socket.remoteAddress ?? '').split(',')[0].trim();
+  // Fly.io sets this one itself and drops a visitor's own. X-Forwarded-For can be made up, so it is never used.
+  const address = (req) => String(req.headers['fly-client-ip'] ?? req.socket.remoteAddress ?? '');
   const inside = (req) => !home || door.knows(/(?:^|; )pass=([^;]+)/.exec(req.headers.cookie ?? '')?.[1]);
   const pass = (value) => ({ 'set-cookie': `pass=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=15552000` });
 
@@ -88,11 +89,11 @@ export function createApp({ mode, publicDir, speech, ask, limits, store, door, m
     'POST /api/listen': async (req) => {
       const type = String(req.headers['content-type'] ?? '').split(';')[0].trim();
       if (!AUDIO_TYPES.includes(type)) throw new Refuse(415, 'bad-audio');
-      const full = home ? null : limits.take(address(req));
-      if (full) throw new Refuse(429, `limit-${full}`);
       const audio = await body(req, MAX_AUDIO);
       if (audio.length < 1000) throw new Refuse(422, 'nothing-heard');
-      const sentences = await speech.listen(audio, type, 1);
+      const full = home ? null : limits.take(address(req));
+      if (full) throw new Refuse(429, `limit-${full}`);
+      const sentences = await speech.listen(audio, type, 1, home ? namesIn(store.weeks().flatMap((w) => w.sentences)) : []);
       if (!sentences.length) throw new Refuse(422, 'nothing-heard');
       const id = randomUUID();
       waiting.set(id, home ? { audio, type } : {}); // the demo keeps no recording, only the right to one round

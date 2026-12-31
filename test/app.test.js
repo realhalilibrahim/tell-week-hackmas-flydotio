@@ -57,7 +57,7 @@ test('demo: one recording gives one round, and made-up ids give none', () => run
   assert.equal((await post('/api/hear', { ...value, id: 'x' })).status, 409);
 }));
 test('demo: a visitor has a few turns a day, everyone together has a limit', () => run({ perVisitor: 2, perDay: 3 }, async ({ go, talk, calls }) => {
-  const as = (who) => go('/api/listen', { method: 'POST', data: new Uint8Array(5000), type: 'audio/webm', headers: { 'x-forwarded-for': who } });
+  const as = (who) => go('/api/listen', { method: 'POST', data: new Uint8Array(5000), type: 'audio/webm', headers: { 'fly-client-ip': who, 'x-forwarded-for': String(Math.random()) } });
   assert.deepEqual([(await as('a')).status, (await as('a')).status], [200, 200]);
   assert.equal((await as('a')).value.error, 'limit-visitor');
   assert.equal((await as('b')).status, 200);

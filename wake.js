@@ -1,8 +1,6 @@
 // Run once a week by a Sprites automation. The Sprite may be asleep: the automation wakes it, this asks, and it sleeps again.
 //   node wake.js          asks the question that was kept
 //   node wake.js --test   sends a hello to the phones instead
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
 import { send } from './src/push.js';
 import { createStore } from './src/store.js';
 
@@ -39,8 +37,4 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   const store = createStore(process.env.DATA ?? '/home/sprite/data');
   const { asked, sent } = await wake({ store, test: process.argv.includes('--test') });
   console.log(`asked: ${asked ? 'yes' : 'nothing to ask'}, phones reached: ${sent}`); // not the question itself: logs are not private
-  if (!process.argv.includes('--test')) {
-    await promisify(execFile)('sprite-env', ['checkpoints', 'create', '--comment', 'weekly'], { timeout: 60_000 })
-      .then(() => console.log('checkpoint saved'), (e) => console.error('checkpoint:', String(e.stderr || e.message).slice(0, 200)));
-  }
 }
