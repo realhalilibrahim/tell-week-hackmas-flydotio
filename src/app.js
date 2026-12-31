@@ -56,7 +56,7 @@ export function createApp({ mode, publicDir, speech, ask, limits, store, door, m
   const keepFew = (map, max) => { while (map.size > max) map.delete(map.keys().next().value); };
 
   // Fly.io sets this one itself and drops a visitor's own. X-Forwarded-For can be made up, so it is never used.
-  const address = (req) => String(req.headers['fly-client-ip'] ?? req.socket.remoteAddress ?? '');
+  const address = (req) => String(req.headers['fly-client-ip'] ?? req.socket.remoteAddress ?? '').replace(/^((?:[0-9a-f]*:){4}).*/i, '$1'); // one home, one IPv6 network
   const inside = (req) => !home || door.knows(/(?:^|; )pass=([^;]+)/.exec(req.headers.cookie ?? '')?.[1]);
   const pass = (value) => ({ 'set-cookie': `pass=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=15552000` });
 

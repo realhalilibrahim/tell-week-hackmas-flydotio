@@ -1,8 +1,6 @@
-# How Tellweek works
+# How Tell Week Agent works
 
 You talk about your week for one minute. Five listeners hear it. Each one either plays back **one sentence you said, in your own voice**, and asks **one question** about it, or stays quiet. You keep one question. A week later, the agent asks how it went.
-
-This page describes the design. The list at the end says which parts exist today.
 
 ## The five listeners
 
@@ -38,17 +36,22 @@ The model never writes a quote. It can only point to a sentence by number, so yo
 | Your sentences | Your own Sprite | The language model, through OpenRouter, to choose and ask |
 | The meaning of a sentence | Pinecone, as numbers | Pinecone reads the text once and is told not to store it (`store_text: false`) |
 
-On the public demo a visitor's recording and text will not be kept.
+On the public demo a visitor's recording and text are not kept.
 
 ## Keys
 
 The Sprite holds no keys. Deepgram, Pinecone and OpenRouter are called through Sprites connectors, which add the key outside the Sprite. The Pinecone connector is limited to the `tellweek` index.
 
-## What is built
+## Two versions, one program
 
-- [x] Sentences, five listeners, checks, care check, memory, spending limit
-- [x] Ten-week test with stored results: [results](results.md)
-- [ ] Server and screens
-- [ ] Recording in the browser
-- [ ] Weekly wake-up
-- [ ] Public demo
+- **demo** is open to everyone. A recording is sent to Deepgram and forgotten. Nothing a visitor says is written to disk. Each visitor has four turns a day, everyone together eighty, and there is a fixed total budget.
+- **home** belongs to one person. It opens with a code that the owner chooses once. Weeks stay on the Sprite until the owner presses "Delete everything", which also removes their meaning from Pinecone.
+
+Both Sprites are closed to the open internet. They reach only the Sprites gateway and, for "home", the push services of phones.
+
+## What is tested
+
+- [x] The five listeners, on ten made-up weeks: [results](results.md)
+- [x] The live demo with a recorded voice in a real browser, and with the audio format iPhones use
+- [x] A sleeping Sprite woken by its automation, which prepared the kept question and went back to sleep
+- [ ] A real phone: microphone and notifications
