@@ -1,3 +1,5 @@
+![One week heard five ways: three listeners each show a sentence Mira said, two stay quiet](docs/five.jpg)
+
 # Tell Week Agent
 
 **One week. Five people heard it differently.**
@@ -19,8 +21,6 @@ They never give advice, and they never put words in your mouth.
 A personal agent that lives on a [Fly.io Sprite](https://fly.io/sprites), for students and young professionals who want to keep growing.
 
 **[Try it](https://tw-agent-cau66.sprites.app)**, on a phone or a computer. Talk about your own week, or hear twelve weeks of Mira, who is made up. The demo keeps nothing you say.
-
-![One week heard five ways: three listeners each show a sentence Mira said, two stay quiet](docs/five.jpg)
 
 **[Watch the 76-second video](https://x.com/realhalil_/status/2138630214167015546)**
 
