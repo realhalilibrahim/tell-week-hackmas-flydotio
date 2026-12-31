@@ -37,6 +37,7 @@ export function createMemory({ base, index, namespace, fetcher = fetch, minScore
     createIndex: () => call('/indexes', { name: index, schema: INDEX_SCHEMA }),
     describe: () => call(`/indexes/${index}`, null, 'GET'),
     remember: (sentences) => call(`${space}/upsert`, { documents: sentences.map((s) => ({ _id: s.id, said: s.text, week: s.week })) }),
+    forget: (ids) => call(`${space}/delete`, { ids }),
     async search(text, beforeWeek, topK = 4) {
       const found = await call(`${space}/search`, { top_k: topK, filter: { week: { $lt: beforeWeek } },
         score_by: [{ type: 'embed', fields: ['said'], query: text }], include_fields: ['week'] });

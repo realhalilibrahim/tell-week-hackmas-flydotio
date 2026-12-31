@@ -1,0 +1,106 @@
+@font-face{font-family:Literata;src:url(/fonts/literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(/fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+
+:root{color-scheme:dark;--night:#0c1737;--coral:#f4765f;--ink:#2a0b0a;--quote:#f7b29f;--warm:#ffc9a3;--paper:#fff7f0;
+  --read:Literata,Georgia,serif;--talk:Figtree,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--night);color:#fff;font:17px/1.45 var(--talk);overflow:hidden;-webkit-text-size-adjust:100%}
+h1,h2,p,ul{margin:0;padding:0}
+a{color:inherit}
+
+/* The room. The stage always covers the screen, and everything in it is placed in percent of the picture. */
+#stage{position:fixed;--w:max(100vw,100vh*.55814);--w:max(100vw,100lvh*.55814);width:var(--w);aspect-ratio:1536/2752;
+  left:calc((100vw - var(--w))*.04);top:calc((100lvh - var(--w)/.55814)*.66);
+  --dx:64.1%;--dy:66.65%;--dw:19.4%;--dh:10.85%;transition:filter 1.5s ease}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.night #stage{filter:brightness(.16) saturate(.55)}
+#snow{position:absolute;left:25%;top:0;width:75%;height:55%;clip-path:polygon(0 0,100% 0,100% 53%,77% 54%,72% 91%,100% 91%,100% 100%,0 100%)}
+#dial{position:absolute;left:var(--dx);top:var(--dy);width:var(--dw);height:var(--dh);transform:translate(-50%,-50%);overflow:visible}
+#shade{fill:#150c10;opacity:0;transition:opacity .5s}
+.off #shade{opacity:.86}
+#marks{stroke:#4a2412;stroke-width:2.6;stroke-linecap:round}
+#needle{transform-origin:50px 50px;transition:transform .7s cubic-bezier(.3,1.35,.5,1)}
+#needle path{stroke:#a81f18;stroke-width:3.6;stroke-linecap:round}
+#knob{fill:#e9cfa4;stroke:#4a2412;stroke-width:1.4}
+.off #marks,.off #needle path,.off #knob{opacity:.35}
+.live #needle{transition:transform .09s linear}
+#houses i{position:absolute;width:var(--ww,1.9%);height:var(--wh,1.35%);transform:translate(-50%,-50%);border-radius:1px;opacity:0;
+  background:linear-gradient(#0000 46%,#6b3a1599 46% 54%,#0000 54%),linear-gradient(90deg,#0000 45%,#6b3a1599 45% 55%,#0000 55%),#ffc76e;
+  box-shadow:0 0 .7em .25em #ffb14db3;transition:opacity 1.2s ease;filter:blur(.3px)}
+#houses i.lit{opacity:.95}
+#houses i.now{box-shadow:0 0 1em .4em #ffcf86}
+#veil{position:fixed;inset:0;background:linear-gradient(#0c1737ee 0,#0c1737c9 30%,#0c173766 43%,#0c173700 54%,#0c173700 72%,#1a0f16d9 90%)}
+
+#ui{position:fixed;inset:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  padding:max(16px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:12px;min-height:44px}
+#brand{font:600 18px/1 var(--read);text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
+#where{font-size:15px;font-weight:600;color:var(--warm)}
+#say{padding-top:14px;outline:0;max-height:47dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+#say>*{animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1{font:400 clamp(34px,10.4vw,46px)/1.08 var(--read);text-wrap:balance}
+.sub{margin-top:12px;font-size:17px;max-width:34ch}
+.small{margin-top:10px;font-size:15px;max-width:38ch;color:#e6e0ee}
+.who{font-weight:700;font-size:16px;color:var(--warm);margin-bottom:10px}
+.quote{font:400 21px/1.52 var(--read)}
+.quote.long{font-size:18px}
+.quote mark{background:var(--quote);color:#2a1018;padding:2px 6px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.play{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;padding:0 14px 0 0;background:none;border:0;color:#fff;font:600 15px/1.2 var(--talk);cursor:pointer;text-align:left}
+.play::before{content:"";width:34px;height:34px;border-radius:50%;flex:none;background:var(--coral) center/13px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 1v10l8-5z' fill='%232a0b0a'/%3E%3C/svg%3E")}
+.play.on::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 1h3v10H2zM7 1h3v10H7z' fill='%232a0b0a'/%3E%3C/svg%3E")}
+.earlier{font:400 16px/1.4 var(--read);margin-top:4px;color:#f6e9e4}
+.ask{margin-top:12px;font:600 21px/1.28 var(--talk);text-wrap:pretty}
+.words{font:400 23px/1.45 var(--read)}
+.words span{opacity:.42;transition:opacity .15s}
+.words span.said{opacity:1}
+
+#foot{display:grid;gap:10px}
+button.main,button.alt,a.alt{font:700 17px/1.15 var(--talk);min-height:54px;border-radius:27px;border:0;padding:8px 18px;cursor:pointer;text-align:center;text-decoration:none;display:grid;place-items:center}
+button.main{background:var(--coral);color:var(--ink)}
+button.alt,a.alt{background:#1a0f16b3;color:#fff;box-shadow:inset 0 0 0 2px #fbeee6}
+button.plain{font:600 16px/1.2 var(--talk);background:none;border:0;color:#fff;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+button:disabled{opacity:.55;cursor:default}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tuner{display:grid;grid-template-columns:repeat(5,1fr)}
+.tuner button{font:600 clamp(12px,3.4vw,15px)/1.1 var(--talk);min-height:46px;background:none;border:0;border-bottom:3px solid #ffffff40;color:#fff;padding:0;cursor:pointer}
+.tuner button[aria-pressed=true]{color:var(--warm);border-color:var(--warm)}
+.tuner button.hush{color:#d5cfe2}
+:focus-visible{outline:3px solid var(--warm);outline-offset:3px;border-radius:6px}
+
+/* Reading and forms sit on paper, not on the night sky. */
+.sheet{position:fixed;inset:0;z-index:5;background:#101a3af2;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;
+  padding:max(20px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));animation:in .3s ease both}
+.sheet h2{font:400 30px/1.12 var(--read)}
+.sheet .scroll{overflow:auto;overscroll-behavior:contain}
+.sheet p+p{margin-top:10px}
+.sheet h3{font:600 18px/1.3 var(--talk);margin:22px 0 6px}
+.lines{display:grid;gap:8px;list-style:none}
+textarea,input{width:100%;font:400 18px/1.4 var(--read);color:#23151a;background:var(--paper);border:0;border-radius:8px;padding:11px 13px;resize:none;display:block}
+input{font-family:var(--talk);min-height:52px}
+.sheet .foot{display:grid;gap:10px}
+.wrong{color:#ffd0c4;font-weight:600;min-height:1.4em}
+
+@media (min-aspect-ratio:1/1){
+  #stage{--w:max(100vw,100vh*1.79167);--w:max(100vw,100lvh*1.79167);aspect-ratio:2752/1536;left:calc((100vw - var(--w))*.62);top:calc((100lvh - var(--w)/1.79167)*.45);
+    --dx:70.05%;--dy:49.45%;--dw:8.3%;--dh:20.6%}
+  #snow{left:10.6%;width:33.8%;height:61%;clip-path:none}
+  #houses i{--ww:.75%;--wh:1.5%}
+  #veil{background:linear-gradient(90deg,#0c173766,#0c173700 46%),linear-gradient(#0c173700 74%,#1a0f16b3)}
+  #veil::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c1737d9 0,#0c17378c 38%,#0c173700 58%);-webkit-mask:linear-gradient(#000 26%,#0000 62%);mask:linear-gradient(#000 26%,#0000 62%)}
+  #brand{margin-right:18px}
+  #menu{margin-left:18px}
+  #say{text-shadow:0 1px 14px #0c1737}
+  .quote mark{text-shadow:none}
+  #ui{padding-inline:clamp(28px,5.5vw,96px);padding-block:clamp(16px,3.5vh,40px)}
+  #say{max-width:min(46vw,560px);max-height:none;padding-top:clamp(12px,7vh,90px)}
+  #foot{max-width:min(46vw,460px)}
+  h1{font-size:clamp(36px,4.6vw,64px)}
+  .quote{font-size:clamp(20px,2vw,27px)}.quote.long{font-size:clamp(18px,1.6vw,22px)}
+  .ask{font-size:clamp(20px,1.9vw,26px)}
+  .sheet{left:auto;width:min(620px,100vw);padding-inline:clamp(24px,4vw,48px)}
+}
+@media (max-height:700px) and (max-aspect-ratio:1/1){.quote{font-size:18px}.quote.long{font-size:16px}.ask{font-size:18px}h1{font-size:33px}#say{padding-top:4px}}
+@media (min-aspect-ratio:1/1) and (max-height:520px){#say{padding-top:4px;max-height:60dvh}h1{font-size:30px}.quote,.quote.long{font-size:17px}.ask{font-size:17px}button.main,button.alt,a.alt{min-height:46px}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}

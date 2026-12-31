@@ -1,0 +1,16 @@
+{
+  "name": "Tell Week Agent",
+  "short_name": "Tell Week",
+  "description": "One week. Five people heard it differently.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0c1737",
+  "theme_color": "#0c1737",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

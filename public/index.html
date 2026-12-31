@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tell Week Agent</title>
+<meta name="description" content="Talk about your week for one minute. Five listeners hear it. Each plays back one sentence you said and asks one question, or stays quiet.">
+<meta name="theme-color" content="#0c1737">
+<meta property="og:title" content="Tell Week Agent">
+<meta property="og:description" content="One week. Five people heard it differently.">
+<meta property="og:image" content="/scene/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-title" content="Tell Week">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preload" href="/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="night">
+<div id="stage" aria-hidden="true">
+  <picture><source media="(min-aspect-ratio: 1/1)" srcset="/scene/wide.jpg"><img id="scene" src="/scene/tall.jpg" alt=""></picture>
+  <div id="houses"></div>
+  <canvas id="snow"></canvas>
+  <svg id="dial" viewBox="0 0 100 100" preserveAspectRatio="none">
+    <circle id="shade" cx="50" cy="50" r="49.5"/>
+    <g id="marks"></g>
+    <g id="needle"><path d="M50 57V11"/></g>
+    <circle id="knob" cx="50" cy="50" r="7"/>
+  </svg>
+</div>
+<div id="veil" aria-hidden="true"></div>
+<div id="ui">
+  <header><a href="/" id="brand">Tell Week Agent</a><span id="where"></span><button id="menu" class="plain" hidden>Settings</button></header>
+  <main id="say" aria-live="polite" tabindex="-1"><h1>How was your week?</h1><noscript>Tell Week Agent needs JavaScript to listen.</noscript></main>
+  <div id="foot"></div>
+</div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
