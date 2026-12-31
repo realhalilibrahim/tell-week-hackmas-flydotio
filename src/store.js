@@ -16,7 +16,7 @@ export function createStore(dir) {
     weeks: () => read('weeks', []),
     saveWeek(week, recording) {
       const weeks = read('weeks', []);
-      writeFileSync(audio(week.week), recording, { mode: 0o600 });
+      if (recording) writeFileSync(audio(week.week), recording, { mode: 0o600 }); else rmSync(audio(week.week), { force: true });
       write('weeks', [...weeks.filter((w) => w.week !== week.week), week].sort((a, b) => a.week - b.week));
     },
     updateWeek(number, change) {

@@ -16,7 +16,7 @@ They are characters, not professionals. None of them is a doctor, a therapist or
 
 ## One week, step by step
 
-1. **Record.** The browser records up to 60 seconds.
+1. **Record.** The browser records up to 60 seconds. You can also type, but then there is no voice of yours to play back.
 2. **Transcribe.** Deepgram returns every word with its time. `src/sentences.js` turns the words into numbered sentences.
 3. **Check the text.** You see what was heard and can fix it before anyone listens. Speech recognition does make mistakes.
 4. **Care check.** A word list and a model look for a person in danger. If either one says yes, all five stay quiet and the screen shows where to find real help. If the check does not answer, that counts as yes. No check catches everything.
@@ -54,4 +54,5 @@ Both Sprites are closed to the open internet. They reach only the Sprites gatewa
 - [x] The five listeners, on ten made-up weeks: [results](results.md)
 - [x] The live demo with a recorded voice in a real browser, and with the audio format iPhones use
 - [x] A sleeping Sprite woken by its automation, which prepared the kept question and went back to sleep
-- [ ] A real phone: microphone and notifications
+- [x] The microphone of a real Android phone
+- [ ] Notifications on a real phone

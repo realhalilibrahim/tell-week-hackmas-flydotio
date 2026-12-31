@@ -26,12 +26,27 @@ const neat = (text) => text.replace(/"([^"]+)"/g, '“$1”').replace(/'/g, '’
 const main = (label, onclick, more = {}) => h('button', { class: 'main', onclick, ...more }, label);
 const alt = (label, onclick, more = {}) => h('button', { class: 'alt', onclick, ...more }, label);
 
-function screen(content, buttons, { where = '', focus = true } = {}) {
+const STEPS = ['Tell', 'Check', 'Listen', 'Keep'];
+/** The line under the name: which step of your own week, or which of Mira's twelve weeks. */
+function flow(at) {
+  const el = $('flow');
+  const story12 = Array.isArray(at);
+  el.className = story12 ? 'thin' : '';
+  el.setAttribute('role', 'img');
+  if (at == null) { el.replaceChildren(); el.removeAttribute('aria-label'); return; }
+  const now = story12 ? at[0] : at;
+  const names = story12 ? Array(at[1]).fill('') : STEPS;
+  el.setAttribute('aria-label', story12 ? `Week ${now + 1} of ${at[1]}` : `Step ${now + 1} of 4: ${STEPS[now]}`);
+  el.replaceChildren(...names.map((name, n) => h('span', { class: n < now ? 'past' : n === now ? 'now' : '' }, name)));
+}
+
+function screen(content, buttons, { where = '', focus = true, at = null } = {}) {
   turn++;
   stop();
   document.querySelector('.sheet')?.remove();
   say.replaceChildren(...content.filter(Boolean));
   foot.replaceChildren(...buttons.filter(Boolean));
+  flow(at);
   $('where').textContent = where;
   $('menu').hidden = !(state.mode === 'home' && !state.locked);
   say.scrollTop = 0;
@@ -70,6 +85,7 @@ function start() {
   ], [
     main('Start talking', talk, { disabled: !state.open }),
     alt('Hear Mira’s twelve weeks', () => { wakeSound(); mira(0); }),
+    h('button', { class: 'plain', onclick: write, disabled: !state.open }, 'Type it instead'),
   ]);
 }
 
@@ -78,18 +94,37 @@ function startHome() {
   light(weeks.length);
   const kept = weeks.at(-1)?.kept;
   const asking = due?.week && due.question;
+  const last = weeks.at(-1);
+  const silent = last && !last.heavy && !last.listeners.some((l) => l.question);
   screen(asking ? [
     h('p', { class: 'who' }, `${due.name} is back`),
     h('p', { class: 'ask' }, neat(due.question)),
     h('p', { class: 'sub' }, 'Start there, or anywhere you like.'),
   ] : [
     h('h1', {}, 'How was your week?'),
-    h('p', { class: 'sub' }, weeks.length ? (kept ? `${kept.name} will ask you again on Sunday.` : `${weeks.length} ${weeks.length === 1 ? 'week' : 'weeks'} told so far.`)
+    h('p', { class: 'sub' }, silent ? `All five stayed quiet in week ${last.week}. Tell it again with a little more, or go on.` : weeks.length ? (kept ? `${kept.name} will ask you again on Sunday.` : `${weeks.length} ${weeks.length === 1 ? 'week' : 'weeks'} told so far.`)
       : 'Talk for up to one minute. Five listeners are tuned in.'),
-  ], [main('Start talking', talk)], { where: weeks.length ? `Week ${weeks.length + 1}` : '' });
+  ], [silent ? main(`Tell week ${last.week} again`, () => { again = true; talk(); }) : null, silent ? alt('Start a new week', () => { again = false; talk(); }) : main('Start talking', talk),
+    h('button', { class: 'plain', onclick: () => { again = Boolean(silent); write(); } }, 'Type it instead')], { where: silent ? '' : weeks.length ? `Week ${weeks.length + 1}` : '' });
+}
+
+/** For a quiet office, or no microphone. The listeners still speak, but there is no voice of yours to play. */
+function write() {
+  const own = h('textarea', { id: 'own', maxlength: 2000, 'aria-label': 'Your week', placeholder: 'I finished… I met… I still have not…' });
+  const wrong = h('p', { class: 'wrong', role: 'alert' });
+  screen([], [], { at: 0 });
+  const go = async () => {
+    try { fix({ ...(await post('/api/type', { text: own.value })), sound: null }); } catch (error) { if (error.code === 'nothing-heard') wrong.textContent = 'Write a few sentences first.'; else trouble(error, write); }
+  };
+  document.body.append(h('section', { class: 'sheet', role: 'dialog', 'aria-label': 'Type your week' },
+    h('div', {}, h('h2', {}, 'How was your week?'), h('p', { class: 'small' }, 'Five to ten short sentences work best.')),
+    h('div', { class: 'scroll' }, own, wrong), h('div', { class: 'foot' }, main('Next', go), alt('Back', start))));
+  own.focus();
 }
 
 /* ---------- Talking ---------- */
+
+const ASIDE = ['What did you finish, even something small?', 'Who was there this week?', 'What is still open?', 'What did you put off?', 'How did you sleep?'];
 
 async function talk() {
   wakeSound();
@@ -116,16 +151,22 @@ async function talk() {
     if (mic.heard < 0.03) { trouble(new Error(ERRORS['nothing-heard'])); return; }
     send(blob);
   };
+  const bar = h('i');
+  const aside = h('div', { class: 'hint', 'aria-live': 'off' }, h('p', {}, ASIDE[0]));
+  let shown = 0;
   const tick = setInterval(() => {
     const s = Math.min(LIMIT, Math.floor((Date.now() - began) / 1000));
+    bar.style.width = `${(Math.min(LIMIT, (Date.now() - began) / 1000) / LIMIT) * 100}%`;
+    const next = Math.floor(s / 9) % ASIDE.length;
+    if (next !== shown) { shown = next; aside.replaceChildren(h('p', {}, ASIDE[next])); }
     clock.textContent = s >= LIMIT ? '1:00 of 1:00' : `0:${String(s).padStart(2, '0')} of 1:00`;
     if (s >= LIMIT) finish(understand);
   }, 250);
-  screen([h('h1', {}, 'I’m listening.'), clock, h('p', { class: 'small' }, 'What did you do? Who was there? What is still open?')],
-    [main('I’m done', () => finish(understand)), alt('Cancel', () => finish(null))]);
+  screen([h('h1', {}, 'I’m listening.'), clock, h('div', { class: 'bar' }, bar), aside],
+    [main('I’m done', () => finish(understand)), alt('Cancel', () => finish(null))], { at: 0 });
 }
 
-function wait(title, text) { restNeedle(0); return screen([h('h1', {}, title), h('p', { class: 'sub' }, text)], []); }
+function wait(title, text) { restNeedle(0); return screen([h('h1', {}, title), h('p', { class: 'sub' }, text)], [], { at: 1 }); }
 
 function trouble(error, again = talk) {
   dial(true);
@@ -144,36 +185,92 @@ async function understand(blob) {
 
 /** Speech recognition makes mistakes, so nobody hears anything before the words are right. */
 function fix(week) {
-  const boxes = week.sentences.map((s, n) => h('textarea', { rows: 1, 'aria-label': `Sentence ${n + 1}`, maxlength: 400, spellcheck: 'true' }, s.text));
+  const line = (text, n) => h('textarea', { rows: 1, 'aria-label': `Sentence ${n + 1}`, maxlength: 400, spellcheck: 'true' }, text);
+  const boxes = week.sentences.map((s, n) => line(s.text, n));
+  const lines = week.sentences.map((s) => s);
+  const list = h('ul', { class: 'lines' }, boxes.map((b) => h('li', {}, b)));
+  const count = () => boxes.reduce((n, b) => n + (b.value.match(/\S+/g) ?? []).length, 0);
+  const more = () => { // something typed after the recording has no sound, and says so by having no times
+    const box = line('', boxes.length);
+    boxes.push(box); lines.push({ start: null, end: null });
+    list.append(h('li', {}, box));
+    box.addEventListener('input', () => fit(box));
+    box.focus();
+  };
   const fit = (box) => { box.style.height = 'auto'; box.style.height = `${box.scrollHeight}px`; };
   const go = () => {
-    const sentences = week.sentences.map((s, n) => ({ ...s, text: boxes[n].value }));
+    const sentences = lines.map((s, n) => ({ start: s.start, end: s.end, text: boxes[n].value }));
     tuneIn({ ...week, sentences });
   };
-  screen([], []);
+  screen([], [], { at: 1 });
+  const short = count() < 45;
   const sheet = h('section', { class: 'sheet', role: 'dialog', 'aria-label': 'Check your words' },
     h('div', {}, h('h2', {}, 'Is this what you said?'), h('p', { class: 'small' }, 'Tap a line to fix it. Clear a line to leave it out.')),
-    h('div', { class: 'scroll' }, h('ul', { class: 'lines' }, boxes.map((b) => h('li', {}, b)))),
-    h('div', { class: 'foot' }, main('Yes, let them listen', go), alt('Tell it again', talk)));
+    h('div', { class: 'scroll' }, list, h('button', { class: 'plain', onclick: more }, 'Add a line'),
+      short && h('p', { class: 'small' }, 'This is a short week, so some listeners may stay quiet. Add who was there, what you finished, or what is still open.')),
+    h('div', { class: 'foot' }, main('Yes, let them listen', go), alt('Tell it again', week.sound ? talk : write)));
   document.body.append(sheet);
   for (const box of boxes) { fit(box); box.addEventListener('input', () => fit(box)); }
   sheet.querySelector('.main').focus({ preventScroll: true });
 }
 
 async function tuneIn(week) {
-  const mine = wait('They are listening.', 'Five people, one week.');
+  const names = [['read', 'Reading your week'], state.mode === 'home' && state.weeks.length ? ['remember', 'Looking through your earlier weeks'] : null, ['listen', 'Five listeners choose what to ask']].filter(Boolean);
+  const steps = names.map(([, text]) => h('li', {}, text));
+  const drift = h('div', { class: 'drift', 'aria-hidden': 'true' });
+  restNeedle(0);
+  const mine = screen([h('h1', {}, 'They are listening.'), h('ul', { class: 'steps' }, steps), drift], [], { at: 2 });
+  const reach = (step) => { const n = names.findIndex(([id]) => id === step); if (n >= 0) steps.forEach((li, k) => { li.className = k < n ? 'done' : k === n ? 'now' : ''; }); };
+  reach('read');
+  const own = week.sentences.map((s) => s.text.trim()).filter(Boolean);
   let at = 0;
-  const sweep = setInterval(() => { if (turn !== mine) clearInterval(sweep); else needle(ANGLES[at++ % 5]); }, 800);
+  const pass = () => { if (turn !== mine) { clearInterval(sweep); return; } needle(ANGLES[at % 5]); drift.replaceChildren(h('p', {}, own[at % own.length] ?? '')); at++; };
+  const sweep = setInterval(pass, 2000);
+  pass();
   try {
-    const round = await post('/api/hear', { id: week.id, sentences: week.sentences });
+    const round = await stream('/api/hear', { id: week.id, sentences: week.sentences, again }, reach);
+    again = false;
     clearInterval(sweep);
     if (turn !== mine) return;
     if (round.heavy) { if (state.mode === 'home') await refresh(); care(); return; }
     if (state.mode === 'home') await refresh();
-    const own = async (quote) => (week.sound ? { buffer: week.sound, from: quote.start, to: quote.end } : null);
-    listen({ round, clip: own, earlier: earlierHome, voice: (l) => `/api/voice/${l.voice}`, label: state.mode === 'home' ? `Week ${round.week}` : 'Your week',
+    if (!round.listeners.some((l) => l.question)) { allQuiet(); return; }
+    const clip = async (quote) => (week.sound && quote.start !== null ? { buffer: week.sound, from: quote.start, to: quote.end } : null);
+    listen({ round, clip, at: 2, earlier: earlierHome, voice: (l) => `/api/voice/${l.voice}`, label: state.mode === 'home' ? `Week ${round.week}` : 'Your week',
       keep: (l) => keepMine(round, l), done: () => (state.mode === 'home' ? start() : finishDemo(null)) });
   } catch (error) { clearInterval(sweep); if (turn === mine) trouble(error, error.code === 'start-again' ? talk : () => tuneIn(week)); }
+}
+
+/** Reads the answer line by line, so each step on screen is one that really happened. */
+async function stream(path, value, onStep) {
+  let res;
+  try { res = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/x-ndjson' }, body: JSON.stringify(value) }); } catch { throw new Error('No connection. Check your internet and try again.'); }
+  const fail = (code) => Object.assign(new Error(ERRORS[code] ?? 'Something went wrong on our side. Try again.'), { code });
+  if (!res.ok) throw fail((await res.json().catch(() => ({}))).error);
+  const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+  let rest = '';
+  for (;;) {
+    const { value: part, done } = await reader.read();
+    rest += part ?? '';
+    const lines = rest.split('\n');
+    rest = lines.pop();
+    for (const text of lines) {
+      const line = JSON.parse(text);
+      if (line.step) onStep(line.step);
+      if (line.error) throw fail(line.error);
+      if (line.done) return line.done;
+    }
+    if (done) throw fail();
+  }
+}
+
+let again = false;
+function allQuiet() {
+  dial(false); restNeedle(0);
+  screen([h('h1', {}, 'All five stayed quiet.'), h('p', { class: 'sub' }, 'They only ask when you give them something real, and this week was very short.'),
+    h('p', { class: 'small' }, 'Try one thing you finished, one person, and one thing that is still open.')],
+  [main('Tell it again', () => { again = true; dial(true); talk(); }), state.mode === 'demo' ? alt('Hear Mira’s twelve weeks', () => mira(0)) : alt('Leave it like this', start),
+    h('button', { class: 'plain', onclick: () => { again = true; dial(true); write(); } }, 'Type it instead')], { at: 2 });
 }
 
 /* ---------- The five listeners ---------- */
@@ -203,7 +300,7 @@ function listen(show, first = null) {
     const next = () => (n < 4 ? open(n + 1) : lines.some((l) => l.question) ? open(lines.findIndex((l) => l.question)) : show.done());
     if (!line.question) {
       screen([h('p', { class: 'who' }, line.name), h('h1', {}, 'Nothing to ask this week.'), h('p', { class: 'sub' }, 'A listener with no real question stays quiet.')],
-        [tuner, n < 4 ? main('Next listener', next) : main(lines.some((l) => l.question) ? 'Hear them again' : 'Finish', next)], { where: show.label });
+        [tuner, n < 4 ? main('Next listener', next) : main(lines.some((l) => l.question) ? 'Hear them again' : 'Finish', next)], { where: show.label, at: show.at });
       return;
     }
     const mineBtn = h('button', { class: 'play', onclick: () => toggle(mineBtn, () => playClip(line.quote)) }, 'Hear yourself');
@@ -212,16 +309,17 @@ function listen(show, first = null) {
     const past = (line.earlier ?? [])[0];
     const pastBtn = past && h('button', { class: 'play', onclick: () => toggle(pastBtn, async () => { const c = await show.earlier(past); return c && play(c.buffer, c); }) }, `Week ${past.week}: “${past.text}”`);
     if (pastBtn) pastBtn.classList.add('earlier');
+    if (past?.start === null) pastBtn.disabled = true;
     const mine = screen([
       h('p', { class: 'who' }, `${line.name} heard this`),
       h('p', { class: `quote${line.quote.text.length > 95 ? ' long' : ''}` }, h('mark', {}, line.quote.text)),
-      mineBtn, pastBtn, h('p', { class: 'ask' }, neat(line.question)), askBtn,
-    ], [tuner, h('div', { class: 'row' }, main('Keep this', () => show.keep(line, n)), alt('Not for me', next))], { where: show.label });
+      line.quote.start === null ? null : mineBtn, pastBtn, h('p', { class: 'ask' }, neat(line.question)), askBtn,
+    ], [tuner, h('div', { class: 'row' }, main('Keep this', () => show.keep(line, n)), alt('Not for me', next))], { where: show.label, at: show.at });
     (async () => { // first your own words, then the question
       if (await toggle(mineBtn, () => playClip(line.quote)) && turn === mine) await toggle(askBtn, () => playVoice(line));
     })();
   }
-  async function playClip(quote) { const c = await show.clip(quote); return c ? play(c.buffer, { from: c.from - 0.08, to: c.to + 0.15 }) : true; }
+  async function playClip(quote) { if (quote.start === null) return true; const c = await show.clip(quote); return c ? play(c.buffer, { from: c.from - 0.08, to: c.to + 0.15 }) : true; }
   async function playVoice(line) { return play(await load(show.voice(line)), { radio: true }); }
   async function toggle(button, action) {
     if (button.classList.contains('on')) { stop(); return false; }
@@ -245,7 +343,7 @@ function finishDemo(line) {
   screen([h('h1', {}, line ? 'I would ask you again on Sunday.' : 'One window is lit.'),
     line && h('p', { class: 'ask' }, neat(line.question)),
     h('p', { class: 'sub' }, 'Every week you tell lights a window across the street. On your own Tell Week Agent it stays lit. Here, nothing was kept.')],
-  [main('See twelve weeks', () => { wakeSound(); mira(0); }), alt('Start again', start)]);
+  [main('See twelve weeks', () => { wakeSound(); mira(0); }), alt('Start again', start)], { at: 3 });
 }
 
 async function keepMine(round, line) {
@@ -254,7 +352,7 @@ async function keepMine(round, line) {
   dial(true); restNeedle(0); light(state.weeks.length, round.week);
   const canKnock = await phoneReady();
   screen([h('h1', {}, 'See you on Sunday.'), h('p', { class: 'sub' }, 'I will ask you this again:'), h('p', { class: 'ask' }, neat(line.question))],
-    [canKnock === 'on' ? null : main('Let me knock on Sunday', knock), canKnock === 'on' ? main('Done', start) : alt('Not now', start)]);
+    [canKnock === 'on' ? null : main('Let me knock on Sunday', knock), canKnock === 'on' ? main('Done', start) : alt('Not now', start)], { at: 3 });
 }
 
 /* ---------- Mira, a made-up person ---------- */
@@ -268,14 +366,14 @@ async function mira(n) {
   const mine = screen([h('p', { class: 'who' }, n ? `Mira, week ${week.week} of ${story.weeks.length}` : 'Mira is made up, and so is her voice'),
     before ? h('p', { class: 'ask' }, `${before.name} asks again: ${neat(before.question)}`) : h('h1', {}, 'Twelve Sundays, one minute each.'),
     h('p', { class: 'sub' }, before ? 'She kept this question last week.' : 'Listen to her week, then hear what five people noticed.')],
-  [main(n ? 'Hear her week' : 'Hear week 1', () => tell(n)), n ? alt('Leave Mira', start) : alt('Back', start)], { where: n ? 'Made-up person' : '' });
+  [main(n ? 'Hear her week' : 'Hear week 1', () => tell(n)), n ? alt('Leave Mira', start) : alt('Back', start)], { where: n ? 'Made-up person' : '', at: [n, story.weeks.length] });
   if (turn === mine) load(`/demo/${week.audio}`).catch(() => {});
 }
 
 async function tell(n) {
   const week = story.weeks[n];
   const spans = week.words.map((w) => h('span', {}, `${w.text} `));
-  const mine = screen([h('p', { class: 'who' }, `Mira, week ${week.week}`), h('p', { class: 'words' }, spans)], [main('Skip to the listeners', () => heard(n))], { where: 'Made-up person' });
+  const mine = screen([h('p', { class: 'who' }, `Mira, week ${week.week}`), h('p', { class: 'words' }, spans)], [main('Skip to the listeners', () => heard(n))], { where: 'Made-up person', at: [n, story.weeks.length] });
   try {
     const buffer = await load(`/demo/${week.audio}`);
     if (turn !== mine) return;
@@ -295,7 +393,7 @@ function heard(n) {
   light(n + 1, n + 1);
   const clip = (w) => async (quote) => ({ buffer: await load(`/demo/${w.audio}`), from: quote.start, to: quote.end });
   const after = () => (n + 1 < story.weeks.length ? mira(n + 1) : endStory());
-  listen({ round: week, label: `Mira, week ${week.week}`, other: 'Mira', clip: clip(week), voice: (l) => `/demo/${l.audio}`,
+  listen({ round: week, at: [n, story.weeks.length], label: `Mira, week ${week.week}`, other: 'Mira', clip: clip(week), voice: (l) => `/demo/${l.audio}`,
     earlier: (past) => clip(story.weeks[past.week - 1])(past), keep: after, done: after });
   const jump = h('button', { class: 'plain', onclick: after }, n + 1 < story.weeks.length ? `Go to week ${n + 2}` : 'Finish');
   new MutationObserver((_, o) => { if (!foot.querySelector('.tuner')) { o.disconnect(); return; } if (!foot.contains(jump)) foot.append(jump); }).observe(foot, { childList: true });

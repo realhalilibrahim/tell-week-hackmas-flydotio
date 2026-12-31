@@ -151,6 +151,34 @@ test('home: weeks are kept, linked, asked again and can all be deleted', () => o
   assert.equal((await go('/api/audio/1')).status, 404);
   assert.ok(!everything(store.dir).includes('brother'));
 }));
+test('a typed week works, has nothing to play, and counts as a turn', () => run({ perVisitor: 1 }, async ({ post }) => {
+  const typed = (await post('/api/type', { text: 'I wrote this. My brother called and I did not answer. Good week.' })).value;
+  assert.equal(typed.sentences.length, 3);
+  const round = (await post('/api/hear', typed)).value;
+  assert.equal(round.listeners.find((l) => l.who === 'friend').quote.start, null);
+  assert.equal((await post('/api/type', { text: 'Again.' })).status, 429);
+  assert.equal((await post('/api/type', { text: '  ' })).status, 422);
+}));
+test('the steps on screen come from the server, and the last line is the same answer', () => run({}, async ({ talk, post }) => {
+  const { value } = await talk();
+  const { value: text } = await post('/api/hear', value, { headers: { accept: 'application/x-ndjson' } });
+  const lines = text.trim().split('\n').map((l) => JSON.parse(l));
+  assert.deepEqual(lines.slice(0, 3), [{ step: 'read' }, { step: 'remember' }, { step: 'listen' }]);
+  assert.equal(lines[3].done.listeners.length, 5);
+}));
+test('an error halfway is told in the stream, without details', () => run({ answer: async () => { throw Object.assign(new Error('secret detail'), { code: 'ECONNRESET' }); } }, async ({ talk, post }) => {
+  const { value: text } = await post('/api/hear', (await talk()).value, { headers: { accept: 'application/x-ndjson' } });
+  assert.deepEqual(JSON.parse(text.trim().split('\n').at(-1)), { error: 'try-again' });
+}));
+test('home: a week in which everybody stayed quiet can be told again, any other week cannot', () => own(async ({ talk, post, go, calls }) => {
+  const quiet = (await talk()).value;
+  quiet.sentences[0].text = 'There is nothing new.';
+  assert.equal((await post('/api/hear', quiet)).value.week, 1);
+  assert.equal((await post('/api/hear', { ...(await talk()).value, again: true })).value.week, 1);
+  assert.deepEqual(calls.forgotten, ['w1s1', 'w1s2', 'w1s3']);
+  assert.equal((await post('/api/hear', { ...(await talk()).value, again: true })).value.week, 2);
+  assert.equal((await go('/api/state')).value.weeks.length, 2);
+}));
 test('nothing to ask means nobody is disturbed', () => assert.equal(nextQuestion([]), null));
 test('every sound in Mira’s story exists, and every question belongs to a real sentence', () => {
   const dir = new URL('../public/demo/', import.meta.url);

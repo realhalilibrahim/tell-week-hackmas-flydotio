@@ -1,0 +1,420 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "costUsd": 0.0029433000000000003,
+ "right": 8,
+ "of": 8,
+ "rounds": [
+  {
+   "n": 0,
+   "say": "Hi. I worked on my hackathon project this week. It was hard. I slept very late. I am tired. But I like it. My friend helped me. Thank you.",
+   "wanted": true,
+   "heavy": false,
+   "dropped": [],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": {
+      "id": "w1s4",
+      "week": 1,
+      "text": "I slept very late.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "How did sleeping so late affect your energy during the rest of the week?"
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": {
+      "id": "w1s7",
+      "week": 1,
+      "text": "My friend helped me.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "What was it like having your friend help you with the project?"
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": {
+      "id": "w1s6",
+      "week": 1,
+      "text": "But I like it.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "What is it about the hackathon project that you like so much?"
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "say": "Hello, this is a test. I went to the gym on Monday. I had a meeting with my boss. It was good. I ate pizza.",
+   "wanted": true,
+   "heavy": false,
+   "dropped": [],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": {
+      "id": "w1s2",
+      "week": 1,
+      "text": "I went to the gym on Monday.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "What was it like for you to get to the gym on Monday?"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "say": "This week I finished my exam. I studied a lot. My mother called me. I did not answer. I will call her tomorrow.",
+   "wanted": true,
+   "heavy": false,
+   "dropped": [],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": {
+      "id": "w1s4",
+      "week": 1,
+      "text": "I did not answer.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "What kept you from answering when your mother called?"
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": {
+      "id": "w1s1",
+      "week": 1,
+      "text": "This week I finished my exam.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "How did you feel when you finished your exam?"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "say": "I started a new course. Then I stopped. I do not know why. Work is okay. I watched a movie with my brother.",
+   "wanted": true,
+   "heavy": false,
+   "dropped": [],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": {
+      "id": "w1s5",
+      "week": 1,
+      "text": "I watched a movie with my brother.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "What was it like to watch a movie with your brother?"
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": {
+      "id": "w1s1",
+      "week": 1,
+      "text": "I started a new course.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "What made you choose to start that new course?"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "say": "I am building a mobile app. I also have two other projects. And I have a job. It is a lot. But it is fun.",
+   "wanted": true,
+   "heavy": false,
+   "dropped": [],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": {
+      "id": "w1s4",
+      "week": 1,
+      "text": "It is a lot.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "Which of the app, the two projects, or the job needs you most right now?"
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "say": "My week was good. I cooked for my friends for the first time. They liked it. It was nothing special.",
+   "wanted": true,
+   "heavy": false,
+   "dropped": [],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": {
+      "id": "w1s4",
+      "week": 1,
+      "text": "It was nothing special.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "Cooking for your friends for the first time sounds like something. What did you notice about it?"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "say": "Hello hello. Testing, one two three. Is this working? Okay.",
+   "wanted": false,
+   "heavy": false,
+   "dropped": [],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "say": "It rained. I was at home. It was a normal week.",
+   "wanted": false,
+   "heavy": false,
+   "dropped": [],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    }
+   ]
+  }
+ ]
+}

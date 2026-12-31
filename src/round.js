@@ -26,6 +26,7 @@ ${LISTENERS.map((l) => `- ${l.id}: hears ${l.hears}. Quiet when ${l.quiet}.`).jo
 
 Rules:
 - Staying quiet is good. Most weeks give two or three real questions, not five. Never force one.
+- But if the person told anything concrete (something done, someone met, something open or felt), the listener with the best reason speaks.
 - Pick by id. Two listeners never pick the same sentence, and never ask about the same thing.
 - A question is one short sentence, at most 16 words, in plain warm English, spoken to "you".
 - Only ask. No advice, no judgement, no diagnosis, no "should", no "have you tried".
@@ -75,13 +76,16 @@ export function check(raw, sentences, earlier) {
 const silent = (by) => ({ heavy: true, by, dropped: [],
   listeners: LISTENERS.map((l) => ({ who: l.id, name: l.name, quote: null, earlier: [], question: null })) });
 
-/** ask(system, user, schema) returns parsed JSON. recall(sentences) returns earlier sentences. */
-export async function hearWeek(sentences, { ask, recall }) {
+/** ask(system, user, schema) returns parsed JSON. recall(sentences) returns earlier sentences. onStep says what is happening now. */
+export async function hearWeek(sentences, { ask, recall, onStep = () => {} }) {
   if (!sentences.length) throw new Error('nothing was said');
   const text = sentences.map((s) => s.text).join(' ');
   if (heavyWords(text)) return silent('words');
+  onStep('read');
   const care = await ask(CARE_PROMPT, text, CARE_SCHEMA);
   if (care?.heavy !== false) return silent('model');
+  onStep('remember');
   const earlier = await recall(sentences);
+  onStep('listen');
   return check(await ask(ROUND_PROMPT, buildInput(sentences, earlier), roundSchema(sentences, earlier)), sentences, earlier);
 }

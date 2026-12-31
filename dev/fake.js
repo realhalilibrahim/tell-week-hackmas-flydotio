@@ -19,8 +19,10 @@ export function fakeApp({ mode = 'demo', perVisitor = 3, perDay = 50, dir = mkdt
   const calls = { listen: 0, ask: 0, speak: 0, remembered: [], forgotten: [], logs: [] };
   const ask = answer ?? (async (system, user, schema) => {
     calls.ask++;
+    if (process.env.SLOW) await new Promise((r) => setTimeout(r, Number(process.env.SLOW)));
     if (schema.name === 'care') return { heavy: /heavy/.test(user) };
     const ids = schema.schema.properties.listeners.items.properties.sentence.enum;
+    if (/nothing new/.test(user)) return { listeners: [] };
     const past = schema.schema.properties.listeners.items.properties.earlier.items.enum[1];
     return { listeners: [
       { who: 'friend', sentence: ids[2] ?? ids[1], earlier: [], question: 'Is your brother still waiting for that call?' },
@@ -35,7 +37,7 @@ export function fakeApp({ mode = 'demo', perVisitor = 3, perDay = 50, dir = mkdt
     speech: { listen: async () => { calls.listen++; return SAID.map((s) => ({ ...s })); },
       speak: async () => { calls.speak++; return readFileSync(new URL('../public/demo/week-1-friend.mp3', import.meta.url)); } },
     memory: { remember: async (s) => calls.remembered.push(...s), forget: async (ids) => calls.forgotten.push(...ids) },
-    recall: async () => store.weeks().flatMap((w) => w.sentences) });
+    recall: async (now) => store.weeks().filter((w) => w.week < now[0].week).flatMap((w) => w.sentences) });
   return { app, store, door, limits, calls };
 }
 

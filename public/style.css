@@ -32,12 +32,34 @@ a{color:inherit}
 #houses i.now{box-shadow:0 0 1em .4em #ffcf86}
 #veil{position:fixed;inset:0;background:linear-gradient(#0c1737ee 0,#0c1737c9 30%,#0c173766 43%,#0c173700 54%,#0c173700 72%,#1a0f16d9 90%)}
 
-#ui{position:fixed;inset:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+#ui{position:fixed;inset:0;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;
   padding:max(16px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
 header{display:flex;align-items:center;gap:12px;min-height:44px}
 #brand{font:600 18px/1 var(--read);text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
 #where{font-size:15px;font-weight:600;color:var(--warm)}
-#say{padding-top:14px;outline:0;max-height:47dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+/* Where you are: four steps for your own week, twelve windows for Mira. */
+#flow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;min-height:0}
+#flow span{font:600 13px/1 var(--talk);color:#d5cfe2;border-top:3px solid #ffffff38;padding-top:7px;white-space:nowrap}
+#flow span.past{border-color:var(--warm)}
+#flow span.now{border-color:var(--warm);color:#fff}
+#flow.thin span{padding:0;height:3px}
+#flow.thin span.now{border-color:#fff}
+.bar{height:5px;border-radius:3px;background:#ffffff38;margin-top:16px;overflow:hidden;max-width:420px}
+.bar i{display:block;height:100%;width:0;background:var(--coral);transition:width .3s linear}
+.steps{list-style:none;display:grid;gap:9px;margin-top:16px;font-weight:600}
+.steps li{display:flex;align-items:center;gap:11px;color:#c9c2da;transition:color .3s}
+.steps li::before{content:"";width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor;flex:none}
+.steps li.now{color:#fff}
+.steps li.now::before{box-shadow:none;border:2.5px solid #ffffff4d;border-top-color:var(--coral);animation:turn .9s linear infinite}
+.steps li.done{color:var(--warm)}
+.steps li.done::before{box-shadow:none;background:var(--warm) center/11px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.6 2.6L10 3.4' fill='none' stroke='%232a0b0a' stroke-width='2'/%3E%3C/svg%3E")}
+@keyframes turn{to{transform:rotate(1turn)}}
+.drift{margin-top:20px;font:400 19px/1.45 var(--read);min-height:4.4em}
+.drift p{animation:drift 2.1s ease both}
+@keyframes drift{0%{opacity:0;transform:translateY(16px)}25%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
+.hint{margin-top:14px;font:400 23px/1.35 var(--read);min-height:2.7em}
+.hint p{animation:in .5s ease both}
+#say{padding-top:18px;outline:0;max-height:47dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
 #say>*{animation:in .45s ease both}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 h1{font:400 clamp(34px,10.4vw,46px)/1.08 var(--read);text-wrap:balance}
@@ -66,17 +88,20 @@ button:disabled{opacity:.55;cursor:default}
 .tuner{display:grid;grid-template-columns:repeat(5,1fr)}
 .tuner button{font:600 clamp(12px,3.4vw,15px)/1.1 var(--talk);min-height:46px;background:none;border:0;border-bottom:3px solid #ffffff40;color:#fff;padding:0;cursor:pointer}
 .tuner button[aria-pressed=true]{color:var(--warm);border-color:var(--warm)}
+.tuner button::before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:var(--coral);margin:0 auto 6px}
 .tuner button.hush{color:#d5cfe2}
+.tuner button.hush::before{background:none;box-shadow:inset 0 0 0 1.5px #ffffff73}
 :focus-visible{outline:3px solid var(--warm);outline-offset:3px;border-radius:6px}
 
 /* Reading and forms sit on paper, not on the night sky. */
-.sheet{position:fixed;inset:0;z-index:5;background:#101a3af2;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;
+.sheet{position:fixed;inset:0;z-index:5;background:#101a3a;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;
   padding:max(20px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));animation:in .3s ease both}
 .sheet h2{font:400 30px/1.12 var(--read)}
 .sheet .scroll{overflow:auto;overscroll-behavior:contain}
 .sheet p+p{margin-top:10px}
 .sheet h3{font:600 18px/1.3 var(--talk);margin:22px 0 6px}
 .lines{display:grid;gap:8px;list-style:none}
+#own{min-height:8.5em}
 textarea,input{width:100%;font:400 18px/1.4 var(--read);color:#23151a;background:var(--paper);border:0;border-radius:8px;padding:11px 13px;resize:none;display:block}
 input{font-family:var(--talk);min-height:52px}
 .sheet .foot{display:grid;gap:10px}
@@ -96,6 +121,7 @@ input{font-family:var(--talk);min-height:52px}
   #ui{padding-inline:clamp(28px,5.5vw,96px);padding-block:clamp(16px,3.5vh,40px)}
   #say{max-width:min(46vw,560px);max-height:none;padding-top:clamp(12px,7vh,90px)}
   #foot{max-width:min(46vw,460px)}
+  #flow{max-width:min(46vw,560px);margin-top:10px}
   h1{font-size:clamp(36px,4.6vw,64px)}
   .quote{font-size:clamp(20px,2vw,27px)}.quote.long{font-size:clamp(18px,1.6vw,22px)}
   .ask{font-size:clamp(20px,1.9vw,26px)}
@@ -103,4 +129,5 @@ input{font-family:var(--talk);min-height:52px}
 }
 @media (max-height:700px) and (max-aspect-ratio:1/1){.quote{font-size:18px}.quote.long{font-size:16px}.ask{font-size:18px}h1{font-size:33px}#say{padding-top:4px}}
 @media (min-aspect-ratio:1/1) and (max-height:520px){#say{padding-top:4px;max-height:60dvh}h1{font-size:30px}.quote,.quote.long{font-size:17px}.ask{font-size:17px}button.main,button.alt,a.alt{min-height:46px}}
+@media (max-height:700px) and (max-aspect-ratio:1/1){.hint{font-size:19px;margin-top:8px}.drift{margin-top:10px;font-size:17px}.steps{margin-top:10px;gap:6px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}

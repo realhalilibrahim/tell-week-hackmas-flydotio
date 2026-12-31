@@ -6,6 +6,7 @@ import { createReadStream, statSync } from 'node:fs';
 import { extname, join, normalize, sep } from 'node:path';
 import { AUDIO_TYPES, namesIn } from './speech.js';
 import { hearWeek } from './round.js';
+import { fromText } from './sentences.js';
 import { isSubscription } from './push.js';
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json',
@@ -39,9 +40,10 @@ export function readSentences(input, week) {
   const out = [];
   for (const s of input) {
     const text = String(s?.text ?? '').replace(/\s+/g, ' ').trim();
-    const [start, end] = [Number(s?.start), Number(s?.end)];
     if (!text) continue;
-    if (!(start >= 0 && end >= start && end < 200)) throw new Refuse(400, 'bad-request');
+    const typed = s.start == null; // written, not spoken: there is nothing to play back
+    const [start, end] = typed ? [null, null] : [Number(s.start), Number(s.end)];
+    if (!typed && !(start >= 0 && end >= start && end < 200)) throw new Refuse(400, 'bad-request');
     out.push({ id: `w${week}s${out.length + 1}`, week, text, start, end });
   }
   if (!out.length) throw new Refuse(422, 'nothing-heard');
@@ -100,21 +102,35 @@ export function createApp({ mode, publicDir, speech, ask, limits, store, door, m
       keepFew(waiting, home ? 3 : 200);
       return { id, sentences };
     },
-    'POST /api/hear': async (req) => {
+    'POST /api/type': async (req) => {
+      const { text } = await json(req);
+      const sentences = fromText(String(text ?? '').slice(0, MAX_TEXT), 1);
+      if (!sentences.length) throw new Refuse(422, 'nothing-heard');
+      const full = home ? null : limits.take(address(req));
+      if (full) throw new Refuse(429, `limit-${full}`);
+      const id = randomUUID();
+      waiting.set(id, {});
+      keepFew(waiting, home ? 3 : 200);
+      return { id, sentences };
+    },
+    'POST /api/hear': async (req, onStep) => {
       const input = await json(req);
       const turn = waiting.get(input.id);
       if (!turn) throw new Refuse(409, 'start-again');
       const weeks = home ? store.weeks() : [];
-      const number = (weeks.at(-1)?.week ?? 0) + 1;
+      const last = weeks.at(-1);
+      const redo = Boolean(input.again && last && !last.heavy && last.listeners.every((l) => !l.question)); // a week nobody could ask about may be told again
+      const number = (last?.week ?? 0) + (redo ? 0 : 1);
       const sentences = readSentences(input.sentences, number);
       waiting.delete(input.id);
       let round;
       try {
-        round = await hearWeek(sentences, { ask, recall: home ? recall : async () => [] });
+        round = await hearWeek(sentences, { ask, onStep, recall: home ? recall : async () => [] });
       } catch (error) { waiting.set(input.id, turn); throw error; }
       const listeners = withVoices(round.listeners);
       if (!home) return { week: 1, heavy: round.heavy, listeners };
       const week = { week: number, date: new Date(clock()).toISOString(), type: turn.type, sentences, heavy: round.heavy, listeners, kept: null };
+      if (redo) await memory.forget(last.sentences.map((s) => s.id)).catch((e) => log('forget failed:', e.message));
       store.saveWeek(week, turn.audio);
       if (!round.heavy) await memory.remember(sentences).catch((e) => log('remember failed:', e.message));
       return forBrowser(week);
@@ -189,6 +205,22 @@ export function createApp({ mode, publicDir, speech, ask, limits, store, door, m
       if (req.method === 'POST' && req.headers['sec-fetch-site'] && !['same-origin', 'none'].includes(req.headers['sec-fetch-site'])) throw new Refuse(403, 'not-here');
       if (route) {
         if (!inside(req) && !['/api/state', '/api/enter'].includes(url)) throw new Refuse(401, 'locked');
+        if (req.headers.accept === 'application/x-ndjson') { // the same answer, with a line for each step on the way
+          const line = (value) => res.write(`${JSON.stringify(value)}\n`);
+          const start = () => { if (!res.headersSent) res.writeHead(200, { ...head, 'content-type': 'application/x-ndjson', 'x-accel-buffering': 'no' }); };
+          try {
+            const done = await route(req, (step) => { start(); line({ step }); });
+            start();
+            line({ done });
+            res.end();
+          } catch (error) {
+            if (!res.headersSent) throw error;
+            if (!(error instanceof Refuse)) log(new Date().toISOString(), req.method, error.message);
+            line({ error: error instanceof Refuse ? error.code : error.limit ? 'limit-total' : 'try-again' });
+            res.end();
+          }
+          return;
+        }
         const out = await route(req);
         const [value, extra] = Array.isArray(out) ? out : [out, {}];
         res.writeHead(200, { ...head, ...extra, 'content-type': 'application/json' }).end(JSON.stringify(value));

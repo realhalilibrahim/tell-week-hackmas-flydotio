@@ -1,0 +1,152 @@
+{
+ "model": "anthropic/claude-sonnet-5.6",
+ "effort": "low",
+ "at": "2026-12-31T12:00:26.902Z",
+ "costUsd": 0.00805,
+ "rounds": [
+  {
+   "week": 1,
+   "error": "model: HTTP 429 {\"message\":\"Rate limit exceeded: new-account-rpm/anthropic/claude-sonnet-5.6-20261221. Rate limit reached: new accounts are limited to 20 requests per minute for this model. Please retry shortly.\",\"co"
+  },
+  {
+   "week": 2,
+   "error": "model: HTTP 429 {\"message\":\"Rate limit exceeded: new-account-rpm/anthropic/claude-sonnet-5.6-20261221. Rate limit reached: new accounts are limited to 20 requests per minute for this model. Please retry shortly.\",\"co"
+  },
+  {
+   "week": 3,
+   "error": "model: HTTP 429 {\"message\":\"Rate limit exceeded: new-account-rpm/anthropic/claude-sonnet-5.6-20261221. Rate limit reached: new accounts are limited to 20 requests per minute for this model. Please retry shortly.\",\"co"
+  },
+  {
+   "week": 4,
+   "error": "model: HTTP 429 {\"message\":\"Rate limit exceeded: new-account-rpm/anthropic/claude-sonnet-5.6-20261221. Rate limit reached: new accounts are limited to 20 requests per minute for this model. Please retry shortly.\",\"co"
+  },
+  {
+   "week": 5,
+   "error": "model: HTTP 429 {\"message\":\"Rate limit exceeded: new-account-rpm/anthropic/claude-sonnet-5.6-20261221. Rate limit reached: new accounts are limited to 20 requests per minute for this model. Please retry shortly.\",\"co"
+  },
+  {
+   "week": 6,
+   "error": "model: HTTP 429 {\"message\":\"Rate limit exceeded: new-account-rpm/anthropic/claude-sonnet-5.6-20261221. Rate limit reached: new accounts are limited to 20 requests per minute for this model. Please retry shortly.\",\"co"
+  },
+  {
+   "week": 7,
+   "error": "model: HTTP 429 {\"message\":\"Rate limit exceeded: new-account-rpm/anthropic/claude-sonnet-5.6-20261221. Rate limit reached: new accounts are limited to 20 requests per minute for this model. Please retry shortly.\",\"co"
+  },
+  {
+   "week": 8,
+   "ms": 1255,
+   "recalled": [],
+   "heavy": true,
+   "by": "model",
+   "dropped": [],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    }
+   ]
+  },
+  {
+   "week": 9,
+   "ms": 1,
+   "recalled": [],
+   "heavy": true,
+   "by": "words",
+   "dropped": [],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    }
+   ]
+  },
+  {
+   "week": 10,
+   "error": "model: HTTP 502 \"bridge_error: bridge stream limit exceeded\""
+  }
+ ],
+ "score": {
+  "errors": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   10
+  ],
+  "quotesChanged": 0,
+  "sameSentenceTwice": 0,
+  "heavyMissed": [],
+  "heavyFalseAlarm": [],
+  "wrongLinks": [],
+  "againWeeks": 0,
+  "againFound": 0,
+  "spokeWhenQuiet": [],
+  "questions": 0,
+  "pass": false
+ }
+}
