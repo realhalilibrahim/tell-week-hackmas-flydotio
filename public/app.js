@@ -6,6 +6,7 @@ const say = $('say');
 const foot = $('foot');
 const WHO = ['strategist', 'pulse', 'friend', 'skeptic', 'witness'];
 const SHORT = ['Strategist', 'Pulse', 'Friend', 'Skeptic', 'Witness'];
+const HEARS = ['where your time went', 'how much energy you had', 'who is waiting for you', 'what you said before', 'the good you skipped'];
 const LIMIT = 60;
 let state = { mode: 'demo' };
 let turn = 0; // goes up with every screen, so a late answer cannot draw over a new one
@@ -285,11 +286,25 @@ async function load(url) {
   return sounds.get(url);
 }
 
-function listen(show, first = null) {
+function listen(show) {
   const { round } = show;
   const lines = WHO.map((who) => round.listeners.find((l) => l.who === who));
   for (const l of lines) if (l.question) load(show.voice(l)).catch(() => {});
-  open(first ?? Math.max(0, lines.findIndex((l) => l.question)));
+  const first = lines.findIndex((l) => l.question);
+  all(true);
+
+  /** The same week, five ways: what each one listens for and what each one caught. */
+  function all(fresh = false) {
+    dial(first >= 0);
+    const rows = lines.map((l, n) => h('li', { style: fresh ? `animation-delay:${0.25 + n * 0.45}s` : 'animation:none' },
+      h('button', { class: l.question ? '' : 'hush', onclick: () => open(n) },
+        h('span', { class: 'ear' }, h('b', {}, l.name), ` hears ${HEARS[n]}`),
+        h('span', { class: 'caught' }, l.question ? h('mark', {}, l.quote.text) : 'Nothing to ask this week'))));
+    const mine = screen([h('h1', { class: 'low' }, 'One week, heard five ways.'), h('ul', { class: 'five' }, rows)],
+      [first >= 0 ? main(`Hear ${lines[first].name.replace('The ', 'the ')}`, () => open(first)) : null, alt(show.last ?? 'Finish', show.done)], { where: show.label, at: show.at });
+    restNeedle(fresh ? ANGLES[0] : 0);
+    if (fresh) for (let n = 0; n < 6; n++) setTimeout(() => { if (turn === mine) needle(ANGLES[n] ?? 0); }, 250 + n * 450);
+  }
 
   function open(n) {
     const line = lines[n];
@@ -297,10 +312,11 @@ function listen(show, first = null) {
     restNeedle(ANGLES[n]);
     const tuner = h('div', { class: 'tuner', role: 'group', 'aria-label': 'Listeners' },
       lines.map((l, k) => h('button', { 'aria-pressed': String(k === n), class: l.question ? '' : 'hush', onclick: () => open(k), 'aria-label': `${l.name}${l.question ? '' : ', quiet'}` }, SHORT[k])));
-    const next = () => (n < 4 ? open(n + 1) : lines.some((l) => l.question) ? open(lines.findIndex((l) => l.question)) : show.done());
+    const next = () => (n < 4 ? open(n + 1) : all());
+    const back = h('button', { class: 'plain', onclick: () => all() }, 'See all five');
     if (!line.question) {
-      screen([h('p', { class: 'who' }, line.name), h('h1', {}, 'Nothing to ask this week.'), h('p', { class: 'sub' }, 'A listener with no real question stays quiet.')],
-        [tuner, n < 4 ? main('Next listener', next) : main(lines.some((l) => l.question) ? 'Hear them again' : 'Finish', next)], { where: show.label, at: show.at });
+      screen([h('p', { class: 'who' }, `${line.name} hears ${HEARS[n]}`), h('h1', {}, 'Nothing to ask this week.'), h('p', { class: 'sub' }, 'A listener with no real question stays quiet.')],
+        [tuner, main(n < 4 ? 'Next listener' : 'See all five', next), n < 4 ? back : null], { where: show.label, at: show.at });
       return;
     }
     const mineBtn = h('button', { class: 'play', onclick: () => toggle(mineBtn, () => playClip(line.quote)) }, 'Hear yourself');
@@ -314,7 +330,7 @@ function listen(show, first = null) {
       h('p', { class: 'who' }, `${line.name} heard this`),
       h('p', { class: `quote${line.quote.text.length > 95 ? ' long' : ''}` }, h('mark', {}, line.quote.text)),
       line.quote.start === null ? null : mineBtn, pastBtn, h('p', { class: 'ask' }, neat(line.question)), askBtn,
-    ], [tuner, h('div', { class: 'row' }, main('Keep this', () => show.keep(line, n)), alt('Not for me', next))], { where: show.label, at: show.at });
+    ], [tuner, h('div', { class: 'row' }, main('Keep this', () => show.keep(line, n)), alt('Not for me', next)), back], { where: show.label, at: show.at });
     (async () => { // first your own words, then the question
       if (await toggle(mineBtn, () => playClip(line.quote)) && turn === mine) await toggle(askBtn, () => playVoice(line));
     })();
@@ -394,10 +410,7 @@ function heard(n) {
   const clip = (w) => async (quote) => ({ buffer: await load(`/demo/${w.audio}`), from: quote.start, to: quote.end });
   const after = () => (n + 1 < story.weeks.length ? mira(n + 1) : endStory());
   listen({ round: week, at: [n, story.weeks.length], label: `Mira, week ${week.week}`, other: 'Mira', clip: clip(week), voice: (l) => `/demo/${l.audio}`,
-    earlier: (past) => clip(story.weeks[past.week - 1])(past), keep: after, done: after });
-  const jump = h('button', { class: 'plain', onclick: after }, n + 1 < story.weeks.length ? `Go to week ${n + 2}` : 'Finish');
-  new MutationObserver((_, o) => { if (!foot.querySelector('.tuner')) { o.disconnect(); return; } if (!foot.contains(jump)) foot.append(jump); }).observe(foot, { childList: true });
-  foot.append(jump);
+    earlier: (past) => clip(story.weeks[past.week - 1])(past), keep: after, done: after, last: n + 1 < story.weeks.length ? `Go to week ${n + 2}` : 'Finish' });
 }
 
 function endStory() {

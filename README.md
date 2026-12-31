@@ -2,7 +2,17 @@
 
 **One week. Five people heard it differently.**
 
-Talk about your week for one minute. Five listeners hear it. Each one plays back a single sentence you said, in your own voice, and asks one question. If a listener has nothing real to ask, it stays quiet.
+Talk about your week for one minute. Five listeners hear the same words, and each one hears something else:
+
+| | Hears |
+|---|---|
+| **The Strategist** | where your time went |
+| **The Pulse** | how much energy you had |
+| **The Friend** | who is waiting for you |
+| **The Skeptic** | what you said before |
+| **The Witness** | the good you skipped |
+
+Each one plays back a single sentence you said, in your own voice, and asks one question. If a listener has nothing real to ask, it stays quiet.
 
 They never give advice, and they never put words in your mouth.
 
@@ -10,7 +20,7 @@ A personal agent that lives on a [Fly.io Sprite](https://fly.io/sprites), for st
 
 **[Try it](https://tw-agent-cau66.sprites.app)**, on a phone or a computer. Talk about your own week, or hear twelve weeks of Mira, who is made up. The demo keeps nothing you say.
 
-![A snowy night, a coral radio on a bedside table](public/scene/share.jpg)
+![One week heard five ways: three listeners each show a sentence Mira said, two stay quiet](docs/five.jpg)
 
 Built for [Fly.io Hack-mas 2026](https://fly.io/hackmas/).
 

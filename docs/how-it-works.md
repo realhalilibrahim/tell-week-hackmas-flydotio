@@ -21,10 +21,11 @@ They are characters, not professionals. None of them is a doctor, a therapist or
 3. **Check the text.** You see what was heard and can fix it before anyone listens. Speech recognition does make mistakes.
 4. **Care check.** A word list and a model look for a person in danger. If either one says yes, all five stay quiet and the screen shows where to find real help. If the check does not answer, that counts as yes. No check catches everything.
 5. **Remember.** Pinecone finds earlier sentences with a similar meaning.
-6. **Listen.** One model call returns, for each listener, a sentence *number* and a question.
+6. **Listen.** One model call returns, for each listener, a sentence *number* and a question. If the model is busy, a second tested model answers.
 7. **Prove it.** `src/round.js` looks up the sentence and throws away anything it cannot prove: advice, a second listener on the same sentence, names or numbers you never said, an earlier link that does not exist.
-8. **Play it back.** The browser plays only the seconds in which you said that sentence.
-9. **Come back.** A Sprites automation wakes the Sprite once a week to prepare the question you kept.
+8. **See all five.** One screen shows the same week heard five ways: what each listener hears, the sentence it caught, or that it stayed quiet.
+9. **Play it back.** Open a listener. The browser plays only the seconds in which you said that sentence, then the listener asks.
+10. **Come back.** A Sprites automation wakes the Sprite once a week to prepare the question you kept.
 
 The model never writes a quote. It can only point to a sentence by number, so your words cannot be changed.
 
@@ -55,4 +56,4 @@ Both Sprites are closed to the open internet. They reach only the Sprites gatewa
 - [x] The live demo with a recorded voice in a real browser, and with the audio format iPhones use
 - [x] A sleeping Sprite woken by its automation, which prepared the kept question and went back to sleep
 - [x] The microphone of a real Android phone
-- [ ] Notifications on a real phone
+- [ ] Notifications on a real phone. The code is there and its encryption is tested, but no phone has received one yet. It is off until you turn it on in Settings.
