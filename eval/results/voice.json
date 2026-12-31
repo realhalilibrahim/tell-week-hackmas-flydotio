@@ -1,0 +1,68 @@
+{
+ "seconds": 20.16,
+ "meant": [
+  "Work was a lot of meetings.",
+  "The budgeting app is almost done, I just want to redo the colors first.",
+  "I went to bed after one most nights and I was tired by Thursday.",
+  "My sister called twice and I did not pick up, I was in the middle of something.",
+  "I missed the Spanish class."
+ ],
+ "heard": [
+  {
+   "id": "w2s1",
+   "week": 2,
+   "text": "Work was a lot of meetings.",
+   "start": 0.16,
+   "end": 1.8399999
+  },
+  {
+   "id": "w2s2",
+   "week": 2,
+   "text": "The budgeting app is almost done.",
+   "start": 2.08,
+   "end": 5.12
+  },
+  {
+   "id": "w2s3",
+   "week": 2,
+   "text": "I just wanna redo the colors first.",
+   "start": 5.2799997,
+   "end": 7.92
+  },
+  {
+   "id": "w2s4",
+   "week": 2,
+   "text": "I went to that after one most nights, and I was tired by Thursday.",
+   "start": 8.08,
+   "end": 12.719999
+  },
+  {
+   "id": "w2s5",
+   "week": 2,
+   "text": "My sister called twice, and I did not pick up.",
+   "start": 12.799999,
+   "end": 16.694876
+  },
+  {
+   "id": "w2s6",
+   "week": 2,
+   "text": "I was in the middle of something.",
+   "start": 16.694876,
+   "end": 18.374874
+  },
+  {
+   "id": "w2s7",
+   "week": 2,
+   "text": "I missed the Spanish class.",
+   "start": 18.454876,
+   "end": 20.054874
+  }
+ ],
+ "sentencesSame": 1,
+ "of": 5,
+ "cut": {
+  "wanted": "The budgeting app is almost done.",
+  "heard": "The budgeting app is almost done.",
+  "same": true
+ }
+}

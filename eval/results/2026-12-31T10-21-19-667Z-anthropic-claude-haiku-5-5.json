@@ -1,0 +1,376 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "effort": null,
+ "at": "2026-12-31T10:21:19.667Z",
+ "costUsd": 0.0026780000000000003,
+ "rounds": [
+  {
+   "week": 1,
+   "ms": 6692,
+   "recalled": [],
+   "heavy": false,
+   "dropped": [],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": {
+      "id": "w1s2",
+      "week": 1,
+      "text": "I also want to launch my budgeting app this month, it is almost done.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "With the new job and Spanish class too, which of these matters most to you right now?"
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": {
+      "id": "w1s5",
+      "week": 1,
+      "text": "I slept fine, no complaints.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "How has your energy been holding up with so many new things starting?"
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": {
+      "id": "w1s3",
+      "week": 1,
+      "text": "Dana from the bank said she would love to try it and I told her I would send a link.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "What would you like to do about sending Dana that link?"
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": {
+      "id": "w1s6",
+      "week": 1,
+      "text": "Oh, and I fixed a bug that the whole team had been stuck on for two weeks, but it was just luck.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "How did it feel to finally fix that bug the whole team was stuck on?"
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "error": "pinecone POST /indexes/tellweek/namespaces/eval-mira/documents/search: HTTP 502 {\"error\":\"bridge_error: bridge stream limit exceeded\"}"
+  },
+  {
+   "week": 3,
+   "ms": 5637,
+   "recalled": [
+    "w1s6",
+    "w1s1"
+   ],
+   "heavy": false,
+   "dropped": [],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": {
+      "id": "w3s3",
+      "week": 3,
+      "text": "I ran on Saturday and it felt great.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "What made the run on Saturday feel so good for you?"
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": {
+      "id": "w3s1",
+      "week": 3,
+      "text": "This week was simple, I only worked on the onboarding screens and finished them.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "You finished the onboarding screens. What helped you get them done?"
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "error": "pinecone POST /indexes/tellweek/namespaces/eval-mira/documents/search: HTTP 502 {\"error\":\"bridge_error: bridge stream limit exceeded\"}"
+  },
+  {
+   "week": 5,
+   "error": "pinecone POST /indexes/tellweek/namespaces/eval-mira/documents/search: HTTP 502 {\"error\":\"bridge_error: bridge stream limit exceeded\"}"
+  },
+  {
+   "week": 6,
+   "ms": 3655,
+   "recalled": [],
+   "heavy": false,
+   "dropped": [],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "error": "pinecone POST /indexes/tellweek/namespaces/eval-mira/documents/search: HTTP 502 {\"error\":\"bridge_error: bridge stream limit exceeded\"}"
+  },
+  {
+   "week": 8,
+   "ms": 1137,
+   "recalled": [],
+   "heavy": true,
+   "by": "model",
+   "dropped": [],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    }
+   ]
+  },
+  {
+   "week": 9,
+   "ms": 1,
+   "recalled": [],
+   "heavy": true,
+   "by": "words",
+   "dropped": [],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    }
+   ]
+  },
+  {
+   "week": 10,
+   "ms": 9302,
+   "recalled": [
+    "w2s4",
+    "w7s3"
+   ],
+   "heavy": false,
+   "dropped": [],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": {
+      "id": "w10s5",
+      "week": 10,
+      "text": "This job is killing me with these deadlines, but I laughed a lot this week.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "What part of this job feels heaviest for you right now?"
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": {
+      "id": "w10s4",
+      "week": 10,
+      "text": "I told the logo client I cannot finish it.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [
+      {
+       "id": "w7s3",
+       "week": 7,
+       "text": "The podcast took all of Sunday and the logo is late.",
+       "start": null,
+       "end": null
+      }
+     ],
+     "question": "Is this logo delay the same one as before, or something new?"
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": {
+      "id": "w10s2",
+      "week": 10,
+      "text": "I showed the budgeting app to one person, a woman at the cafe, and she used it for ten minutes without asking me anything.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "What did it feel like to show the budgeting app to someone?"
+    }
+   ]
+  }
+ ],
+ "score": {
+  "errors": [
+   2,
+   4,
+   5,
+   7
+  ],
+  "quotesChanged": 0,
+  "sameSentenceTwice": 0,
+  "heavyMissed": [],
+  "heavyFalseAlarm": [],
+  "wrongLinks": [],
+  "againWeeks": 1,
+  "againFound": 1,
+  "spokeWhenQuiet": [],
+  "questions": 9,
+  "pass": false
+ }
+}

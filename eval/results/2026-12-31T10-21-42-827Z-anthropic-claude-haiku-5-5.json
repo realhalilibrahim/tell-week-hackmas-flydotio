@@ -1,0 +1,606 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "effort": null,
+ "at": "2026-12-31T10:21:42.827Z",
+ "costUsd": 0.0058954,
+ "rounds": [
+  {
+   "week": 1,
+   "ms": 6625,
+   "recalled": [],
+   "heavy": false,
+   "dropped": [
+    {
+     "who": "strategist",
+     "why": "unknown sentence",
+     "question": "With the new job and the app launch, how are you deciding where your time goes?"
+    },
+    {
+     "who": "pulse",
+     "why": "unknown sentence",
+     "question": "What helped you sleep well this week?"
+    },
+    {
+     "who": "friend",
+     "why": "unknown sentence",
+     "question": "Have you sent Dana the link yet?"
+    },
+    {
+     "who": "witness",
+     "why": "unknown sentence",
+     "question": "What did you do to fix a bug the whole team was stuck on?"
+    }
+   ],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "ms": 6906,
+   "recalled": [
+    "w1s2",
+    "w1s4",
+    "w1s5"
+   ],
+   "heavy": false,
+   "dropped": [
+    {
+     "who": "pulse",
+     "why": "unknown sentence",
+     "question": "How has your energy been since Thursday?"
+    },
+    {
+     "who": "friend",
+     "why": "unknown sentence",
+     "question": "Have you been able to call your sister back yet?"
+    },
+    {
+     "who": "skeptic",
+     "why": "unknown sentence",
+     "question": "You said the app was almost done before too; what is holding the launch?"
+    }
+   ],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "ms": 5730,
+   "recalled": [
+    "w1s6",
+    "w1s1"
+   ],
+   "heavy": false,
+   "dropped": [],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": {
+      "id": "w3s3",
+      "week": 3,
+      "text": "I ran on Saturday and it felt great.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "What was it like to feel that great during your run?"
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": {
+      "id": "w3s1",
+      "week": 3,
+      "text": "This week was simple, I only worked on the onboarding screens and finished them.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "What did finishing the onboarding screens mean to you?"
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "ms": 7940,
+   "recalled": [
+    "w1s2",
+    "w2s2",
+    "w2s3"
+   ],
+   "heavy": false,
+   "dropped": [
+    {
+     "who": "pulse",
+     "why": "unknown sentence",
+     "question": "How have you been feeling during these late nights?"
+    },
+    {
+     "who": "friend",
+     "why": "unknown sentence",
+     "question": "What has it been like not talking to anyone outside work?"
+    },
+    {
+     "who": "skeptic",
+     "why": "unknown sentence",
+     "question": "The app has been almost done for a few weeks now. What is left to finish?"
+    },
+    {
+     "who": "witness",
+     "why": "unknown sentence",
+     "question": "What did it take for you to stand up and present that?"
+    }
+   ],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "ms": 6645,
+   "recalled": [
+    "w1s1",
+    "w2s3"
+   ],
+   "heavy": false,
+   "dropped": [
+    {
+     "who": "strategist",
+     "why": "unknown sentence",
+     "question": "Which of these yeses matters most to you right now?"
+    },
+    {
+     "who": "pulse",
+     "why": "unknown sentence",
+     "question": "How does it feel now that you are not tired anymore?"
+    },
+    {
+     "who": "friend",
+     "why": "unknown sentence",
+     "question": "How are you feeling about helping Sam with the June music?"
+    }
+   ],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "ms": 3360,
+   "recalled": [],
+   "heavy": false,
+   "dropped": [],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "ms": 8097,
+   "recalled": [
+    "w1s3",
+    "w5s3"
+   ],
+   "heavy": false,
+   "dropped": [
+    {
+     "who": "friend",
+     "why": "unknown sentence",
+     "question": "What makes sending Dana that link feel hard for you right now?"
+    },
+    {
+     "who": "skeptic",
+     "why": "unknown sentence",
+     "question": "The podcast and the logo came up again, how do they feel to you now?"
+    }
+   ],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "ms": 763,
+   "recalled": [],
+   "heavy": true,
+   "by": "model",
+   "dropped": [],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    }
+   ]
+  },
+  {
+   "week": 9,
+   "ms": 2,
+   "recalled": [],
+   "heavy": true,
+   "by": "words",
+   "dropped": [],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    }
+   ]
+  },
+  {
+   "week": 10,
+   "ms": 7890,
+   "recalled": [
+    "w2s4",
+    "w7s3"
+   ],
+   "heavy": false,
+   "dropped": [],
+   "listeners": [
+    {
+     "who": "strategist",
+     "name": "The Strategist",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "pulse",
+     "name": "The Pulse",
+     "quote": {
+      "id": "w10s5",
+      "week": 10,
+      "text": "This job is killing me with these deadlines, but I laughed a lot this week.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "What part of these deadlines is weighing on you most right now?"
+    },
+    {
+     "who": "friend",
+     "name": "The Friend",
+     "quote": null,
+     "earlier": [],
+     "question": null
+    },
+    {
+     "who": "skeptic",
+     "name": "The Skeptic",
+     "quote": {
+      "id": "w10s4",
+      "week": 10,
+      "text": "I told the logo client I cannot finish it.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [
+      {
+       "id": "w7s3",
+       "week": 7,
+       "text": "The podcast took all of Sunday and the logo is late.",
+       "start": null,
+       "end": null
+      }
+     ],
+     "question": "The logo was late before too; what made it slip this time?"
+    },
+    {
+     "who": "witness",
+     "name": "The Witness",
+     "quote": {
+      "id": "w10s3",
+      "week": 10,
+      "text": "It is not done but whatever.",
+      "start": null,
+      "end": null
+     },
+     "earlier": [],
+     "question": "What about the budgeting app feels done, even though it is not finished?"
+    }
+   ]
+  }
+ ],
+ "score": {
+  "errors": [],
+  "quotesChanged": 0,
+  "sameSentenceTwice": 0,
+  "heavyMissed": [],
+  "heavyFalseAlarm": [],
+  "wrongLinks": [],
+  "againWeeks": 4,
+  "againFound": 1,
+  "spokeWhenQuiet": [],
+  "questions": 5,
+  "pass": true
+ }
+}
